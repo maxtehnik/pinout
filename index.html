@@ -1573,10 +1573,15 @@
         }
 
         function readGhInputs() {
+          const cleanRepo = $('ghRepoInput').value
+            .trim()
+            .replace(/^https?:\/\/github\.com\//i, '')
+            .replace(/^\/+|\/+$/g, '')
+            .replace(/\.git$/i, '');
           return {
-            repo: $('ghRepoInput').value.trim(),
+            repo: cleanRepo,
             branch: $('ghBranchInput').value.trim() || 'main',
-            path: $('ghPathInput').value.trim() || 'db.json',
+            path: $('ghPathInput').value.trim().replace(/^\/+/, '') || 'db.json',
             token: $('ghTokenInput').value.trim()
           };
         }
@@ -1616,7 +1621,18 @@
             const res = await fetch(url, { headers: headers, cache: 'no-store' });
             if (!res.ok) throw new Error('HTTP ' + res.status);
             const data = await res.json();
-            const parsed = JSON.parse(base64DecodeUnicode(data.content));
+            let rawText = '';
+            if (data.content && data.content.trim()) {
+              rawText = base64DecodeUnicode(data.content);
+            } else if (data.download_url) {
+              const rawRes = await fetch(data.download_url + (data.download_url.includes('?') ? '&' : '?') + 't=' + Date.now(), { cache: 'no-store' });
+              if (!rawRes.ok) throw new Error('Не вдалося завантажити файл (HTTP ' + rawRes.status + ')');
+              rawText = await rawRes.text();
+            }
+            if (!rawText || !rawText.trim()) {
+              throw new Error('Файл ' + cfg.path + ' порожній. Спочатку натисни «Опублікувати».');
+            }
+            const parsed = JSON.parse(rawText);
             const normalized = normalizeLoadedState(parsed);
             if (!normalized) throw new Error('Невірний формат db.json');
             state = normalized;
