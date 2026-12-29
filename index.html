@@ -142,12 +142,45 @@
     .toast {
       transition: opacity 0.25s ease, transform 0.25s ease;
     }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      header, footer, .no-print, #modeStatusText, #pinSearchInput, #openGithubSyncBtn {
+        display: none !important;
+      }
+      main {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      section {
+        background: #ffffff !important;
+        border-color: #cbd5e1 !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      .board-stage {
+        background: #ffffff !important;
+        max-height: none !important;
+        overflow: visible !important;
+      }
+      #droneTitleDisplay, #droneDescDisplay, h2, h3, td, th, span, p {
+        color: #0f172a !important;
+      }
+      #cliPreBlock, #cliCodeView {
+        background: #f8fafc !important;
+        color: #0f172a !important;
+      }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
   <!-- 1. Верхня панель -->
-  <header class="bg-[#1e293b] border-b border-[#334155] sticky top-0 z-40 px-4 sm:px-6 py-3">
+  <header class="bg-[#1e293b] border-b border-[#334155] sticky top-0 z-40 px-4 sm:px-6 py-3 no-print">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
         <div class="w-9 h-9 rounded-xl bg-[#ffbb00]/15 border border-[#ffbb00]/40 flex items-center justify-center text-[#ffbb00] shrink-0">
@@ -163,7 +196,11 @@
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
-        <select id="droneSelect" aria-label="Вибір дрона" class="px-3 py-2 rounded-xl bg-[#0f172a] border border-[#334155] text-xs sm:text-sm text-white font-medium focus:outline-none focus:border-[#ffbb00] max-w-[260px]"></select>
+        <select id="droneSelect" aria-label="Вибір дрона" class="px-3 py-2 rounded-xl bg-[#0f172a] border border-[#334155] text-xs sm:text-sm text-white font-medium focus:outline-none focus:border-[#ffbb00] max-w-[240px]"></select>
+
+        <button id="openGlobalSearchBtn" type="button" title="Пошук по всіх дронах" class="px-3 py-2 rounded-xl bg-[#0f172a] hover:bg-[#162032] border border-[#334155] text-xs font-medium text-slate-200 transition">
+          Пошук
+        </button>
 
         <button id="newDroneBtn" type="button" class="px-3.5 py-2 rounded-xl bg-[#ffbb00] hover:bg-amber-300 text-[#0f172a] font-bold text-xs sm:text-sm transition shadow-lg shadow-amber-500/15">
           + Новий дрон
@@ -173,8 +210,9 @@
           Експорт JSON
         </button>
 
-        <button id="openGithubSyncBtn" type="button" class="px-3 py-2 rounded-xl bg-[#38bdf8]/15 hover:bg-[#38bdf8]/25 border border-[#38bdf8]/50 text-xs font-semibold text-[#38bdf8] transition">
-          GitHub Sync
+        <button id="openGithubSyncBtn" type="button" class="px-3 py-2 rounded-xl bg-[#38bdf8]/15 hover:bg-[#38bdf8]/25 border border-[#38bdf8]/50 text-xs font-semibold text-[#38bdf8] transition inline-flex items-center gap-1.5">
+          <span>GitHub Sync</span>
+          <span id="unsavedDot" class="hidden w-2 h-2 rounded-full bg-[#ffbb00]" title="Є неопубліковані зміни"></span>
         </button>
 
         <label class="px-3 py-2 rounded-xl bg-[#0f172a] hover:bg-[#162032] border border-[#334155] text-xs font-medium text-slate-200 transition cursor-pointer">
@@ -189,10 +227,10 @@
     </div>
   </header>
 
-  <!-- Основний контейнер (суворо одна структура секцій) -->
+  <!-- Основний контейнер -->
   <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 space-y-6">
 
-    <!-- 2. Картка інформації про дрон (тільки читання за замовчуванням) -->
+    <!-- 2. Картка інформації про дрон -->
     <section id="droneHeaderSection" class="rounded-2xl bg-[#1e293b] border border-[#334155] p-5 sm:p-6 shadow-xl">
       <div id="droneViewMode" class="space-y-3">
         <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
@@ -213,13 +251,19 @@
                 Картка збірки
               </span>
               <span id="droneMcuBadge" class="hidden inline-block text-[11px] font-mono-tech px-2 py-0.5 rounded bg-[#38bdf8]/15 text-[#38bdf8] border border-[#38bdf8]/30 ml-1.5"></span>
-              <button id="editMcuInlineBtn" type="button" class="hidden ml-1.5 inline-flex items-center px-2 py-0.5 rounded bg-[#0f172a] hover:bg-[#162032] border border-[#38bdf8]/40 text-[11px] font-mono-tech text-[#38bdf8] transition">
+              <button id="editMcuInlineBtn" type="button" class="no-print hidden ml-1.5 inline-flex items-center px-2 py-0.5 rounded bg-[#0f172a] hover:bg-[#162032] border border-[#38bdf8]/40 text-[11px] font-mono-tech text-[#38bdf8] transition">
                 Змінити MCU
               </button>
               <h2 id="droneTitleDisplay" class="text-2xl sm:text-3xl font-bold text-white break-words"></h2>
             </div>
           </div>
-          <div class="flex items-center gap-2 shrink-0">
+          <div class="flex flex-wrap items-center gap-2 shrink-0 no-print">
+            <button id="copyDroneLinkBtn" type="button" class="px-3.5 py-2 rounded-xl bg-[#0f172a] hover:bg-[#162032] border border-[#334155] text-slate-200 text-xs font-semibold transition">
+              Лінк
+            </button>
+            <button id="printBuildBtn" type="button" class="px-3.5 py-2 rounded-xl bg-[#0f172a] hover:bg-[#162032] border border-[#334155] text-slate-200 text-xs font-semibold transition">
+              Друк / PDF
+            </button>
             <button id="editDroneBtn" type="button" class="px-3.5 py-2 rounded-xl bg-[#0f172a] hover:bg-[#162032] border border-[#38bdf8]/50 text-[#38bdf8] text-xs font-semibold transition">
               Редагувати
             </button>
@@ -234,7 +278,7 @@
         <p id="droneDescDisplay" class="rounded-xl bg-[#0f172a] border border-[#334155] p-3.5 text-sm text-slate-200 whitespace-pre-wrap leading-relaxed"></p>
       </div>
 
-      <form id="droneEditForm" class="hidden space-y-3">
+      <form id="droneEditForm" class="hidden space-y-3 no-print">
         <div class="flex flex-col sm:flex-row gap-3 items-start">
           <div class="w-20 h-20 rounded-xl bg-[#0f172a] border border-[#334155] overflow-hidden shrink-0 flex items-center justify-center text-slate-500">
             <img id="editDronePhotoPreview" alt="Попередній перегляд" class="hidden w-full h-full object-cover" />
@@ -281,17 +325,15 @@
       </form>
     </section>
 
-    <!-- 3. Єдина секція схеми полётного контролера (НІКОЛИ не дублюється) -->
+    <!-- 3. Секція схеми польотного контролера -->
     <section id="boardSection" class="rounded-2xl bg-[#1e293b] border border-[#334155] overflow-hidden shadow-xl">
-      <div class="p-4 border-b border-[#334155] bg-[#182234] flex flex-wrap items-center justify-between gap-3">
+      <div class="p-4 border-b border-[#334155] bg-[#182234] flex flex-wrap items-center justify-between gap-3 no-print">
         <div class="flex flex-wrap items-center gap-2">
-          <!-- Сторона плати -->
           <div class="inline-flex rounded-xl bg-[#0f172a] p-1 border border-[#334155]">
             <button id="sideTopBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition">Зверху</button>
             <button id="sideBottomBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition">Знизу</button>
           </div>
 
-          <!-- Режими роботи -->
           <div class="inline-flex flex-wrap rounded-xl bg-[#0f172a] p-1 border border-[#334155] gap-1">
             <button id="modeViewBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition">Огляд</button>
             <button id="modeMoveBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition">Рухати</button>
@@ -299,7 +341,6 @@
             <button id="modeDeleteBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition">Видалити точку</button>
           </div>
 
-          <!-- Розмір точок -->
           <div class="inline-flex items-center gap-2 rounded-xl bg-[#0f172a] px-3 py-1.5 border border-[#334155]">
             <label for="pinSizeSlider" class="text-xs text-slate-300 whitespace-nowrap">Розмір:</label>
             <input id="pinSizeSlider" type="range" min="14" max="40" step="1" value="24" class="w-20 sm:w-24 accent-[#38bdf8] cursor-pointer" />
@@ -343,8 +384,8 @@
         </div>
       </div>
 
-      <!-- Легенда / Категорії під фото -->
-      <div class="px-4 py-3 border-t border-[#334155] bg-[#182234] flex flex-wrap items-center justify-between gap-2 text-xs">
+      <!-- Легенда / Категорії -->
+      <div class="px-4 py-3 border-t border-[#334155] bg-[#182234] flex flex-wrap items-center justify-between gap-2 text-xs no-print">
         <div class="flex flex-wrap items-center gap-2">
           <div id="legendChips" class="flex flex-wrap items-center gap-2"></div>
           <button id="addCategoryBtn" type="button" class="hidden px-2.5 py-1 rounded-full bg-[#0f172a] hover:bg-[#ffbb00]/15 border border-dashed border-[#ffbb00] text-[#ffbb00] font-semibold transition">
@@ -389,7 +430,7 @@
           <h3 class="font-bold text-sm text-white">CLI-шпаргалка Betaflight</h3>
           <p class="text-[11px] text-slate-400">Тільки читання за замовчуванням · натисни «Редагувати» для змін</p>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2 no-print">
           <button id="editCliBtn" type="button" class="px-3 py-1.5 rounded-xl bg-[#0f172a] hover:bg-[#1e293b] border border-[#38bdf8]/50 text-[#38bdf8] text-xs font-semibold transition">
             Редагувати
           </button>
@@ -413,10 +454,24 @@
   </main>
 
   <footer class="border-t border-[#334155] bg-[#0b1120] py-3 px-4 text-center text-xs text-slate-400">
-    FC Pinout Manager · Локальне сховище браузера та експорт/імпорт JSON
+    FC Pinout Manager · Локальне сховище браузера, GitHub Sync та бекапи
   </footer>
 
-  <!-- Модальне вікно: Інспектор точки (тільки читання) -->
+  <!-- Модальне вікно: Глобальний пошук по всіх дронах -->
+  <div id="globalSearchModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-start justify-center p-4 pt-16">
+    <div class="w-full max-w-xl rounded-2xl bg-[#1e293b] border border-[#334155] p-5 space-y-3 shadow-2xl">
+      <div class="flex items-center justify-between gap-2">
+        <h3 class="text-base font-bold text-white">Глобальний пошук по всіх дронах</h3>
+        <button id="closeGlobalSearchBtn" type="button" class="text-slate-400 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+      <input id="globalSearchInput" type="search" placeholder="Напр. Walksnail, ELRS, TX3, STM32F405..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#0f172a] border border-[#334155] text-sm text-white placeholder-slate-400 focus:outline-none focus:border-[#ffbb00]" />
+      <div id="globalSearchResults" class="space-y-2 max-h-80 overflow-y-auto text-xs">
+        <div class="text-slate-400 py-4 text-center">Почни вводити запит, щоб знайти дрон, MCU, пін або пристрій.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальне вікно: Інспектор точки -->
   <div id="pinInspectModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="w-full max-w-md rounded-2xl bg-[#1e293b] border border-[#334155] p-6 space-y-4 shadow-2xl">
       <div class="flex items-start justify-between gap-3">
@@ -528,7 +583,7 @@
             Вибрати фото дрона
             <input id="newDronePhotoInput" type="file" accept="image/*" class="hidden" />
           </label>
-          <p class="text-[11px] text-slate-400">Необов’язково — JPG/PNG/WebP</p>
+          <p class="text-[11px] text-slate-400">Автостиснення до 1200px (JPEG)</p>
           <div id="newDronePhotoPosWrap" class="hidden grid grid-cols-2 gap-2 pt-1">
             <label class="flex items-center gap-1.5 text-[10px] text-slate-300">
               <span class="shrink-0">X:<strong id="newPhotoPosXVal" class="text-[#ffbb00] ml-0.5">50%</strong></span>
@@ -663,7 +718,6 @@
         </label>
       </div>
 
-      <!-- Конструктор кастомних пінів -->
       <div class="rounded-xl bg-[#0f172a] border border-[#334155] p-3 space-y-2.5">
         <div class="flex items-center justify-between gap-2">
           <span class="text-xs font-semibold text-white">Кастомні піни (назва, край, сторона, категорія)</span>
@@ -690,7 +744,7 @@
     </form>
   </div>
 
-  <!-- Модальне вікно: Велике фото дрона (Lightbox) -->
+  <!-- Модальне вікно: Велике фото дрона -->
   <div id="photoLightboxModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="relative max-w-4xl w-full flex flex-col items-center gap-3">
       <button id="closePhotoLightboxBtn" type="button" class="self-end px-3 py-1.5 rounded-xl bg-[#1e293b] hover:bg-[#334155] border border-[#475569] text-white text-sm font-semibold transition">
@@ -734,7 +788,7 @@
         <div id="ghSyncStatus" class="hidden rounded-xl bg-[#0f172a] border border-[#334155] p-2.5 text-[11px] text-slate-200"></div>
         <div class="rounded-xl bg-[#0f172a] border border-[#334155] p-3 space-y-2">
           <div class="flex items-center justify-between gap-2">
-            <span class="font-semibold text-slate-200">Бекапи в GitHub (відкат)</span>
+            <span class="font-semibold text-slate-200">Бекапи в GitHub (макс. 15 шт)</span>
             <button id="ghListBackupsBtn" type="button" class="px-2.5 py-1 rounded-lg bg-[#1e293b] hover:bg-[#273549] border border-[#334155] text-[11px] text-[#38bdf8] transition">
               Оновити список
             </button>
@@ -819,6 +873,46 @@
 
       function base64DecodeUnicode(b64) {
         return decodeURIComponent(escape(atob(String(b64 || '').replace(/\s+/g, ''))));
+      }
+
+      // Автоконтраст тексту для пінів
+      function getContrastTextColor(hex) {
+        const clean = String(hex || '#94a3b8').replace('#', '');
+        const full = clean.length === 3
+          ? clean[0] + clean[0] + clean[1] + clean[1] + clean[2] + clean[2]
+          : clean.padEnd(6, '0').slice(0, 6);
+        const r = parseInt(full.slice(0, 2), 16) || 0;
+        const g = parseInt(full.slice(2, 4), 16) || 0;
+        const b = parseInt(full.slice(4, 6), 16) || 0;
+        const yiq = (r * 299 + g * 587 + b * 114) / 1000;
+        return yiq >= 145 ? '#0b1120' : '#f8fafc';
+      }
+
+      // Автоматичне стиснення фото перед збереженням
+      function compressImageFile(file, maxSize, quality, callback) {
+        const reader = new FileReader();
+        reader.onload = function () {
+          const img = new Image();
+          img.onload = function () {
+            const w = img.naturalWidth || img.width;
+            const h = img.naturalHeight || img.height;
+            const scale = Math.min(1, maxSize / Math.max(w, h));
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.max(1, Math.round(w * scale));
+            canvas.height = Math.max(1, Math.round(h * scale));
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            try {
+              const dataUrl = canvas.toDataURL('image/jpeg', quality);
+              callback(dataUrl);
+            } catch (_) {
+              callback(reader.result);
+            }
+          };
+          img.onerror = function () { callback(reader.result); };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
       }
 
       function defaultCategories() {
@@ -946,28 +1040,15 @@
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
           if (!raw) return createDemoState();
-          const parsed = JSON.parse(raw);
-          if (!parsed || !Array.isArray(parsed.drones) || parsed.drones.length === 0) return createDemoState();
-          if (!Array.isArray(parsed.categories) || parsed.categories.length === 0) parsed.categories = defaultCategories();
-          parsed.drones.forEach(function (d) {
-            if (!d.images) d.images = { top: createBoardSvg('top'), bottom: createBoardSvg('bottom') };
-            if (!d.images.top) d.images.top = createBoardSvg('top');
-            if (!d.images.bottom) d.images.bottom = createBoardSvg('bottom');
-            if (!Array.isArray(d.pins)) d.pins = [];
-            if (typeof d.cli !== 'string') d.cli = '';
-          });
-          if (!parsed.drones.some(function (d) { return d.id === parsed.selectedDroneId; })) {
-            parsed.selectedDroneId = parsed.drones[0].id;
-          }
-          const ps = Number(parsed.pinSize);
-          parsed.pinSize = Number.isFinite(ps) ? Math.max(14, Math.min(40, Math.round(ps))) : 24;
-          return parsed;
+          const normalized = normalizeLoadedState(JSON.parse(raw));
+          return normalized || createDemoState();
         } catch (_) {
           return createDemoState();
         }
       }
 
       let state = createDemoState();
+      let hasUnsavedChanges = false;
       let currentSide = 'top';
       let currentMode = 'view'; // view | move | add | delete
       let activeCategoryFilter = null;
@@ -991,6 +1072,38 @@
 
       const $ = function (id) { return document.getElementById(id); };
 
+      function updateUnsavedUI() {
+        const dot = $('unsavedDot');
+        if (dot) dot.classList.toggle('hidden', !hasUnsavedChanges);
+      }
+
+      function markDirty() {
+        hasUnsavedChanges = true;
+        updateUnsavedUI();
+      }
+
+      function markClean() {
+        hasUnsavedChanges = false;
+        updateUnsavedUI();
+      }
+
+      function syncHashFromDrone() {
+        const id = state.selectedDroneId;
+        if (!id) return;
+        const targetHash = '#' + encodeURIComponent(id);
+        if (window.location.hash !== targetHash) {
+          history.replaceState(null, '', targetHash);
+        }
+      }
+
+      function applyDroneFromHash() {
+        const rawHash = decodeURIComponent(String(window.location.hash || '').replace(/^#/, ''));
+        if (!rawHash) return;
+        if (state.drones.some(function (d) { return d.id === rawHash; })) {
+          state.selectedDroneId = rawHash;
+        }
+      }
+
       function showToast(msg) {
         const toast = $('toast');
         toast.textContent = msg;
@@ -1003,12 +1116,13 @@
         }, 2100);
       }
 
-      function persist() {
+      function persist(isSyncAction) {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         } catch (_) {
           showToast('Не вдалося зберегти в localStorage');
         }
+        if (!isSyncAction) markDirty();
       }
 
       function getDrone() {
@@ -1020,7 +1134,7 @@
       }
 
       function closeModals() {
-        ['pinInspectModal', 'pinFormModal', 'newDroneModal', 'categoryModal', 'svgGenModal', 'photoLightboxModal', 'githubSyncModal'].forEach(function (id) {
+        ['pinInspectModal', 'pinFormModal', 'newDroneModal', 'categoryModal', 'svgGenModal', 'photoLightboxModal', 'githubSyncModal', 'globalSearchModal'].forEach(function (id) {
           $(id).classList.add('hidden');
         });
       }
@@ -1067,7 +1181,6 @@
         const autoCoords = [];
         const padW = 34;
         const padH = 34;
-
         let padsMarkup = '';
 
         function renderHorizontalRow(list, yPad, labelOffsetY, edgeName) {
@@ -1369,6 +1482,7 @@
           marker.style.left = pin.x + '%';
           marker.style.top = pin.y + '%';
           marker.style.backgroundColor = cat.color;
+          marker.style.color = getContrastTextColor(cat.color);
           marker.innerHTML =
             '<span>' + escapeHtml((pin.name || 'PIN').slice(0, 5)) + '</span>' +
             '<div class="pin-tooltip">' +
@@ -1489,6 +1603,7 @@
 
       function renderAll() {
         const drone = getDrone();
+        syncHashFromDrone();
         renderSelect();
         renderDroneCard(drone);
         renderToolbar();
@@ -1496,6 +1611,68 @@
         renderBoard(drone);
         renderTable(drone);
         renderCli(drone);
+      }
+
+      function renderGlobalSearchResults(query) {
+        const container = $('globalSearchResults');
+        const q = String(query || '').trim().toLowerCase();
+        if (!q) {
+          container.innerHTML = '<div class="text-slate-400 py-4 text-center">Почни вводити запит, щоб знайти дрон, MCU, пін або пристрій.</div>';
+          return;
+        }
+        const results = [];
+        state.drones.forEach(function (d) {
+          const droneHay = [d.name, d.mcu, d.description, d.cli].join(' ').toLowerCase();
+          if (droneHay.includes(q)) {
+            results.push({ type: 'drone', drone: d, title: d.name, subtitle: 'Дрон' + (d.mcu ? ' · MCU: ' + d.mcu : '') });
+          }
+          (d.pins || []).forEach(function (p) {
+            const cat = getCategory(p.category);
+            const pinHay = [p.name, p.target, p.note, p.wireName, cat.label].join(' ').toLowerCase();
+            if (pinHay.includes(q)) {
+              results.push({
+                type: 'pin',
+                drone: d,
+                pin: p,
+                title: p.name + ' → ' + (p.target || '—'),
+                subtitle: d.name + ' · ' + cat.label + ' · ' + (p.side === 'bottom' ? 'Знизу' : 'Зверху')
+              });
+            }
+          });
+        });
+
+        if (results.length === 0) {
+          container.innerHTML = '<div class="text-slate-400 py-4 text-center">Нічого не знайдено за запитом «' + escapeHtml(query.trim()) + '».</div>';
+          return;
+        }
+
+        container.innerHTML = '';
+        results.slice(0, 40).forEach(function (item) {
+          const row = document.createElement('button');
+          row.type = 'button';
+          row.className = 'w-full text-left rounded-xl bg-[#0f172a] hover:bg-[#162032] border border-[#334155] px-3 py-2 transition';
+          row.innerHTML =
+            '<div class="font-semibold ' + (item.type === 'pin' ? 'font-mono-tech text-[#ffbb00]' : 'text-white') + '">' + escapeHtml(item.title) + '</div>' +
+            '<div class="text-[11px] text-slate-400">' + escapeHtml(item.subtitle) + '</div>';
+          row.addEventListener('click', function () {
+            state.selectedDroneId = item.drone.id;
+            activeCategoryFilter = null;
+            isEditingDrone = false;
+            isEditingCli = false;
+            if (item.type === 'pin') {
+              currentSide = item.pin.side;
+              selectedPinId = item.pin.id;
+              closeModals();
+              renderAll();
+              openInspect(item.pin.id);
+            } else {
+              selectedPinId = null;
+              closeModals();
+              renderAll();
+            }
+          });
+          container.appendChild(row);
+        });
       }
 
       function openInspect(pinId) {
@@ -1559,9 +1736,21 @@
 
       document.addEventListener('DOMContentLoaded', function () {
         state = loadState();
+        applyDroneFromHash();
         renderAll();
 
-        // Автоматичне підвантаження спільного ./db.json при відкритті (якщо сайт на GitHub Pages)
+        window.addEventListener('hashchange', function () {
+          applyDroneFromHash();
+          renderAll();
+        });
+
+        window.addEventListener('beforeunload', function (e) {
+          if (!hasUnsavedChanges) return;
+          e.preventDefault();
+          e.returnValue = '';
+        });
+
+        // Автоматичне підвантаження спільного ./db.json при відкритті
         fetch('./db.json?t=' + Date.now(), { cache: 'no-store' })
           .then(function (res) {
             if (!res.ok) return null;
@@ -1571,7 +1760,9 @@
             const normalized = normalizeLoadedState(remoteData);
             if (!normalized) return;
             state = normalized;
-            persist();
+            applyDroneFromHash();
+            persist(true);
+            markClean();
             renderAll();
             showToast('Завантажено спільну базу db.json');
           })
@@ -1657,6 +1848,53 @@
           return res.json();
         }
 
+        async function deleteGithubFile(cfg, filePath, sha, message) {
+          const apiUrl = 'https://api.github.com/repos/' + cfg.repo + '/contents/' + filePath.split('/').map(encodeURIComponent).join('/');
+          const res = await fetch(apiUrl, {
+            method: 'DELETE',
+            headers: {
+              Accept: 'application/vnd.github+json',
+              Authorization: 'Bearer ' + cfg.token,
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              message: message,
+              sha: sha,
+              branch: cfg.branch
+            })
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status + ' (' + filePath + ')');
+        }
+
+        async function pruneOldGithubBackups(cfg) {
+          if (!cfg.token) return 0;
+          const url = 'https://api.github.com/repos/' + cfg.repo + '/contents/' + BACKUP_DIR + '?ref=' + encodeURIComponent(cfg.branch);
+          const res = await fetch(url, {
+            headers: {
+              Accept: 'application/vnd.github+json',
+              Authorization: 'Bearer ' + cfg.token
+            },
+            cache: 'no-store'
+          });
+          if (!res.ok) return 0;
+          const entries = await res.json();
+          const sorted = (Array.isArray(entries) ? entries : [])
+            .filter(function (f) { return f.type === 'file' && /\.json$/i.test(f.name) && f.sha; })
+            .sort(function (a, b) { return b.name.localeCompare(a.name); });
+
+          const toDelete = sorted.slice(MAX_GITHUB_BACKUPS);
+          for (let i = 0; i < toDelete.length; i++) {
+            const oldFile = toDelete[i];
+            await deleteGithubFile(
+              cfg,
+              BACKUP_DIR + '/' + oldFile.name,
+              oldFile.sha,
+              'Prune old backup ' + oldFile.name
+            );
+          }
+          return toDelete.length;
+        }
+
         async function loadGithubBackupsList(cfg) {
           const listEl = $('ghBackupsList');
           if (!cfg.repo || !cfg.repo.includes('/')) {
@@ -1731,7 +1969,8 @@
                   );
 
                   state = normalized;
-                  persist();
+                  persist(true);
+                  markClean();
                   renderAll();
                   setGhStatus('Відкочено до ' + file.name + ' та опубліковано!', false);
                   showToast('Відкочено до ' + file.name);
@@ -1783,7 +2022,8 @@
             const normalized = normalizeLoadedState(parsed);
             if (!normalized) throw new Error('Невірний формат db.json');
             state = normalized;
-            persist();
+            persist(true);
+            markClean();
             renderAll();
             setGhStatus('Успішно завантажено з ' + cfg.repo + ' (' + cfg.path + ')', false);
             showToast('Базу оновлено з GitHub');
@@ -1835,6 +2075,7 @@
                 'Auto-backup before updating ' + cfg.path,
                 null
               );
+              await pruneOldGithubBackups(cfg);
             }
 
             const bodyPayload = {
@@ -1851,12 +2092,46 @@
             });
             if (!putRes.ok) throw new Error('HTTP ' + putRes.status);
 
-            setGhStatus('Опубліковано в GitHub (+ автобекап у backups/).', false);
+            markClean();
+            setGhStatus('Опубліковано в GitHub (бекапи обмежено до ' + MAX_GITHUB_BACKUPS + ' шт).', false);
             showToast('Збережено в GitHub з бекапом');
             loadGithubBackupsList(cfg);
           } catch (err) {
             setGhStatus('Помилка публікації: ' + (err && err.message ? err.message : 'невідома'), true);
           }
+        });
+
+        // Глобальний пошук
+        $('openGlobalSearchBtn').addEventListener('click', function () {
+          $('globalSearchInput').value = '';
+          renderGlobalSearchResults('');
+          $('globalSearchModal').classList.remove('hidden');
+          setTimeout(function () { $('globalSearchInput').focus(); }, 30);
+        });
+        $('closeGlobalSearchBtn').addEventListener('click', closeModals);
+        $('globalSearchModal').addEventListener('click', function (e) {
+          if (e.target === $('globalSearchModal')) closeModals();
+        });
+        $('globalSearchInput').addEventListener('input', function (e) {
+          renderGlobalSearchResults(e.target.value);
+        });
+
+        // Кнопки «Лінк» та «Друк / PDF»
+        $('copyDroneLinkBtn').addEventListener('click', function () {
+          syncHashFromDrone();
+          const url = window.location.href;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(function () {
+              showToast('Посилання скопійовано');
+            }).catch(function () {
+              showToast('Скопіюйте URL з адресного рядка');
+            });
+          } else {
+            showToast('Скопіюйте URL з адресного рядка');
+          }
+        });
+        $('printBuildBtn').addEventListener('click', function () {
+          window.print();
         });
 
         // Верхня панель
@@ -1869,7 +2144,7 @@
           isEditingDrone = false;
           isEditingCli = false;
           currentSide = 'top';
-          persist();
+          persist(true);
           renderAll();
         });
 
@@ -1891,9 +2166,8 @@
         $('newDronePhotoInput').addEventListener('change', function (e) {
           const file = e.target.files && e.target.files[0];
           if (!file) return;
-          const reader = new FileReader();
-          reader.onload = function () {
-            newDronePhotoDraft = reader.result;
+          compressImageFile(file, 1200, 0.78, function (compressedUrl) {
+            newDronePhotoDraft = compressedUrl;
             newDronePhotoPosDraft = { x: 50, y: 50 };
             $('newDronePhotoPreview').src = newDronePhotoDraft;
             $('newDronePhotoPreview').style.objectPosition = '50% 50%';
@@ -1904,8 +2178,8 @@
             $('newPhotoPosY').value = '50';
             $('newPhotoPosXVal').textContent = '50%';
             $('newPhotoPosYVal').textContent = '50%';
-          };
-          reader.readAsDataURL(file);
+            showToast('Фото стиснуто та готове');
+          });
           e.target.value = '';
         });
         $('newPhotoPosX').addEventListener('input', function (e) {
@@ -1974,11 +2248,9 @@
           const reader = new FileReader();
           reader.onload = function () {
             try {
-              const parsed = JSON.parse(reader.result);
-              if (!parsed || !Array.isArray(parsed.drones) || parsed.drones.length === 0) throw new Error('Invalid');
+              const parsed = normalizeLoadedState(JSON.parse(reader.result));
+              if (!parsed) throw new Error('Invalid');
               state = parsed;
-              if (!Array.isArray(state.categories) || state.categories.length === 0) state.categories = defaultCategories();
-              if (!state.drones.some(function (d) { return d.id === state.selectedDroneId; })) state.selectedDroneId = state.drones[0].id;
               selectedPinId = null;
               activeCategoryFilter = null;
               isEditingDrone = false;
@@ -2015,13 +2287,12 @@
         $('editDronePhotoInput').addEventListener('change', function (e) {
           const file = e.target.files && e.target.files[0];
           if (!file) return;
-          const reader = new FileReader();
-          reader.onload = function () {
-            editDronePhotoDraft = reader.result;
+          compressImageFile(file, 1200, 0.78, function (compressedUrl) {
+            editDronePhotoDraft = compressedUrl;
             editDronePhotoPosDraft = { x: 50, y: 50 };
             renderDroneCard(getDrone());
-          };
-          reader.readAsDataURL(file);
+            showToast('Фото стиснуто та готове');
+          });
           e.target.value = '';
         });
         $('editPhotoPosX').addEventListener('input', function (e) {
@@ -2108,15 +2379,13 @@
         $('photoUploadInput').addEventListener('change', function (e) {
           const file = e.target.files && e.target.files[0];
           if (!file) return;
-          const reader = new FileReader();
-          reader.onload = function () {
+          compressImageFile(file, 1400, 0.8, function (compressedUrl) {
             const d = getDrone();
-            d.images[currentSide] = reader.result;
+            d.images[currentSide] = compressedUrl;
             persist();
             renderBoard(d);
-            showToast('Фото оновлено');
-          };
-          reader.readAsDataURL(file);
+            showToast('Фото плати стиснуто та оновлено');
+          });
           e.target.value = '';
         });
 
