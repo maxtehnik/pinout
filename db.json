@@ -1,0 +1,111 @@
+{
+  "selectedDroneId": "drone-lr-8",
+  "pinSize": 24,
+  "categories": [
+    {
+      "id": "power",
+      "label": "Живлення",
+      "color": "#ef4444"
+    },
+    {
+      "id": "uart",
+      "label": "UART",
+      "color": "#eab308"
+    },
+    {
+      "id": "video",
+      "label": "VTX / Камера",
+      "color": "#38bdf8"
+    },
+    {
+      "id": "servo",
+      "label": "Серва 1",
+      "color": "#a855f7"
+    },
+    {
+      "id": "rx",
+      "label": "Приймач RX",
+      "color": "#22c55e"
+    },
+    {
+      "id": "other",
+      "label": "Інше",
+      "color": "#94a3b8"
+    }
+  ],
+  "drones": [
+    {
+      "id": "drone-lr-8",
+      "name": "8\" Long Range FPV (М2810 1100KV)",
+      "mcu": "STM32F405RGT6",
+      "description": "Betaflight 2026.6 + Walksnail Avatar Ascent. Польотний контролер ICM42688P, 6S Li-Ion, конденсатор 35V 1000uF Low ESR.",
+      "images": {
+        "top": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20800%20540%22%20width%3D%22800%22%20height%3D%22540%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22pcb%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230f2b22%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23081a14%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22pad%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23fde047%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ca8a04%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22800%22%20height%3D%22540%22%20fill%3D%22%230b1120%22%2F%3E%3Crect%20x%3D%2290%22%20y%3D%2250%22%20width%3D%22620%22%20height%3D%22440%22%20rx%3D%2234%22%20fill%3D%22url(%23pcb)%22%20stroke%3D%22%231e5240%22%20stroke-width%3D%224%22%2F%3E%3Cg%20fill%3D%22%230b1120%22%20stroke%3D%22%23d4af37%22%20stroke-width%3D%226%22%3E%3Ccircle%20cx%3D%22145%22%20cy%3D%22105%22%20r%3D%2222%22%2F%3E%3Ccircle%20cx%3D%22655%22%20cy%3D%22105%22%20r%3D%2222%22%2F%3E%3Ccircle%20cx%3D%22145%22%20cy%3D%22435%22%20r%3D%2222%22%2F%3E%3Ccircle%20cx%3D%22655%22%20cy%3D%22435%22%20r%3D%2222%22%2F%3E%3C%2Fg%3E%3Crect%20x%3D%2265%22%20y%3D%22222%22%20width%3D%2262%22%20height%3D%2296%22%20rx%3D%2210%22%20fill%3D%22%2394a3b8%22%20stroke%3D%22%23cbd5e1%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22315%22%20y%3D%22195%22%20width%3D%22170%22%20height%3D%22150%22%20rx%3D%2212%22%20fill%3D%22%2318202c%22%20stroke%3D%22%23334155%22%20stroke-width%3D%223%22%2F%3E%3Ctext%20x%3D%22400%22%20y%3D%22263%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22monospace%22%20font-size%3D%2221%22%20font-weight%3D%22bold%22%20text-anchor%3D%22middle%22%3EICM42688P%3C%2Ftext%3E%3Ctext%20x%3D%22400%22%20y%3D%22294%22%20fill%3D%22%2364748b%22%20font-family%3D%22monospace%22%20font-size%3D%2212%22%20text-anchor%3D%22middle%22%3ETOP%20VIEW%20%C2%B7%20ICM42688P%20FC%3C%2Ftext%3E%3Cg%3E%3Crect%20x%3D%22220%22%20y%3D%2268%22%20width%3D%2236%22%20height%3D%2242%22%20rx%3D%227%22%20fill%3D%22url(%23pad)%22%2F%3E%3Crect%20x%3D%22275%22%20y%3D%2268%22%20width%3D%2236%22%20height%3D%2242%22%20rx%3D%227%22%20fill%3D%22url(%23pad)%22%2F%3E%3Crect%20x%3D%22340%22%20y%3D%2268%22%20width%3D%2236%22%20height%3D%2242%22%20rx%3D%227%22%20fill%3D%22url(%23pad)%22%2F%3E%3Crect%20x%3D%22395%22%20y%3D%2268%22%20width%3D%2236%22%20height%3D%2242%22%20rx%3D%227%22%20fill%3D%22url(%23pad)%22%2F%3E%3Crect%20x%3D%22465%22%20y%3D%2268%22%20width%3D%2236%22%20height%3D%2242%22%20rx%3D%227%22%20fill%3D%22url(%23pad)%22%2F%3E%3Crect%20x%3D%22520%22%20y%3D%2268%22%20width%3D%2236%22%20height%3D%2242%22%20rx%3D%227%22%20fill%3D%22url(%23pad)%22%2F%3E%3Ctext%20x%3D%22238%22%20y%3D%22127%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22monospace%22%20font-size%3D%2211%22%20text-anchor%3D%22middle%22%3E9V%3C%2Ftext%3E%3Ctext%20x%3D%22293%22%20y%3D%22127%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22monospace%22%20font-size%3D%2211%22%20text-anchor%3D%22middle%22%3ECAM%3C%2Ftext%3E%3Ctext%20x%3D%22358%22%20y%3D%22127%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22monospace%22%20font-size%3D%2211%22%20text-anchor%3D%22middle%22%3ETX3%3C%2Ftext%3E%3Ctext%20x%3D%22413%22%20y%3D%22127%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22monospace%22%20font-size%3D%2211%22%20text-anchor%3D%22middle%22%3ERX3%3C%2Ftext%3E%3Ctext%20x%3D%22483%22%20y%3D%22127%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22monospace%22%20font-size%3D%2211%22%20text-anchor%3D%22middle%22%3E5V%3C%2Ftext%3E%3Ctext%20x%3D%22538%22%20y%3D%22127%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22monospace%22%20font-size%3D%2211%22%20text-anchor%3D%22middle%22%3ETX1%3C%2Ftext%3E%3C%2Fg%3E%3Cg%3E%3Crect%20x%3D%22220%22%20y%3D%22430%22%20width%3D%2236%22%20height%3D%2242%22%20rx%3D%227%22%20fill%3D%22url(%23pad)%22%2F%3E%3Crect%20x%3D%22285%22%20y%3D%22430%22%20width%3D%2236%22%20height%3D%2242%22%20rx%3D%227%22%20fill%3D%22url(%23pad)%22%2F%3E%3Crect%20x%3D%22340%22%20y%3D%22430%22%20width%3D%2236%22%20height%3D%2242%22%20rx%3D%227%22%20fill%3D%22url(%23pad)%22%2F%3E%3Crect%20x%3D%22470%22%20y%3D%22430%22%20width%3D%2246%22%20height%3D%2242%22%20rx%3D%227%22%20fill%3D%22url(%23pad)%22%2F%3E%3Crect%20x%3D%22530%22%20y%3D%22430%22%20width%3D%2246%22%20height%3D%2242%22%20rx%3D%227%22%20fill%3D%22url(%23pad)%22%2F%3E%3Ctext%20x%3D%22238%22%20y%3D%22418%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22monospace%22%20font-size%3D%2211%22%20text-anchor%3D%22middle%22%3ELED%3C%2Ftext%3E%3Ctext%20x%3D%22303%22%20y%3D%22418%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22monospace%22%20font-size%3D%2211%22%20text-anchor%3D%22middle%22%3ETX2%3C%2Ftext%3E%3Ctext%20x%3D%22358%22%20y%3D%22418%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22monospace%22%20font-size%3D%2211%22%20text-anchor%3D%22middle%22%3ERX2%3C%2Ftext%3E%3Ctext%20x%3D%22493%22%20y%3D%22418%22%20fill%3D%22%23fca5a5%22%20font-family%3D%22monospace%22%20font-size%3D%2212%22%20font-weight%3D%22bold%22%20text-anchor%3D%22middle%22%3EVBAT%3C%2Ftext%3E%3Ctext%20x%3D%22553%22%20y%3D%22418%22%20fill%3D%22%23cbd5e1%22%20font-family%3D%22monospace%22%20font-size%3D%2212%22%20font-weight%3D%22bold%22%20text-anchor%3D%22middle%22%3EGND%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E",
+        "bottom": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20800%20540%22%20width%3D%22800%22%20height%3D%22540%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22pcb%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230f2b22%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23081a14%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22pad%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23fde047%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ca8a04%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22800%22%20height%3D%22540%22%20fill%3D%22%230b1120%22%2F%3E%3Crect%20x%3D%2290%22%20y%3D%2250%22%20width%3D%22620%22%20height%3D%22440%22%20rx%3D%2234%22%20fill%3D%22url(%23pcb)%22%20stroke%3D%22%231e5240%22%20stroke-width%3D%224%22%2F%3E%3Cg%20fill%3D%22%230b1120%22%20stroke%3D%22%23d4af37%22%20stroke-width%3D%226%22%3E%3Ccircle%20cx%3D%22145%22%20cy%3D%22105%22%20r%3D%2222%22%2F%3E%3Ccircle%20cx%3D%22655%22%20cy%3D%22105%22%20r%3D%2222%22%2F%3E%3Ccircle%20cx%3D%22145%22%20cy%3D%22435%22%20r%3D%2222%22%2F%3E%3Ccircle%20cx%3D%22655%22%20cy%3D%22435%22%20r%3D%2222%22%2F%3E%3C%2Fg%3E%3Crect%20x%3D%2265%22%20y%3D%22222%22%20width%3D%2262%22%20height%3D%2296%22%20rx%3D%2210%22%20fill%3D%22%2394a3b8%22%20stroke%3D%22%23cbd5e1%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22315%22%20y%3D%22195%22%20width%3D%22170%22%20height%3D%22150%22%20rx%3D%2212%22%20fill%3D%22%2318202c%22%20stroke%3D%22%23334155%22%20stroke-width%3D%223%22%2F%3E%3Ctext%20x%3D%22400%22%20y%3D%22263%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22monospace%22%20font-size%3D%2221%22%20font-weight%3D%22bold%22%20text-anchor%3D%22middle%22%3EVBAT%20%2F%20GND%3C%2Ftext%3E%3Ctext%20x%3D%22400%22%20y%3D%22294%22%20fill%3D%22%2364748b%22%20font-family%3D%22monospace%22%20font-size%3D%2212%22%20text-anchor%3D%22middle%22%3EBOTTOM%20VIEW%20%C2%B7%20ESC%20%26%20POWER%20PADS%3C%2Ftext%3E%3Cg%3E%3Crect%20x%3D%22220%22%20y%3D%2268%22%20width%3D%2236%22%20height%3D%2242%22%20rx%3D%227%22%20fill%3D%22url(%23pad)%22%2F%3E%3Crect%20x%3D%22275%22%20y%3D%2268%22%20width%3D%2236%22%20height%3D%2242%22%20rx%3D%227%22%20fill%3D%22url(%23pad)%22%2F%3E%3Crect%20x%3D%22340%22%20y%3D%2268%22%20width%3D%2236%22%20height%3D%2242%22%20rx%3D%227%22%20fill%3D%22url(%23pad)%22%2F%3E%3Crect%20x%3D%22395%22%20y%3D%2268%22%20width%3D%2236%22%20height%3D%2242%22%20rx%3D%227%22%20fill%3D%22url(%23pad)%22%2F%3E%3Crect%20x%3D%22465%22%20y%3D%2268%22%20width%3D%2236%22%20height%3D%2242%22%20rx%3D%227%22%20fill%3D%22url(%23pad)%22%2F%3E%3Crect%20x%3D%22520%22%20y%3D%2268%22%20width%3D%2236%22%20height%3D%2242%22%20rx%3D%227%22%20fill%3D%22url(%23pad)%22%2F%3E%3Ctext%20x%3D%22238%22%20y%3D%22127%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22monospace%22%20font-size%3D%2211%22%20text-anchor%3D%22middle%22%3E9V%3C%2Ftext%3E%3Ctext%20x%3D%22293%22%20y%3D%22127%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22monospace%22%20font-size%3D%2211%22%20text-anchor%3D%22middle%22%3ECAM%3C%2Ftext%3E%3Ctext%20x%3D%22358%22%20y%3D%22127%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22monospace%22%20font-size%3D%2211%22%20text-anchor%3D%22middle%22%3ETX3%3C%2Ftext%3E%3Ctext%20x%3D%22413%22%20y%3D%22127%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22monospace%22%20font-size%3D%2211%22%20text-anchor%3D%22middle%22%3ERX3%3C%2Ftext%3E%3Ctext%20x%3D%22483%22%20y%3D%22127%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22monospace%22%20font-size%3D%2211%22%20text-anchor%3D%22middle%22%3E5V%3C%2Ftext%3E%3Ctext%20x%3D%22538%22%20y%3D%22127%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22monospace%22%20font-size%3D%2211%22%20text-anchor%3D%22middle%22%3ETX1%3C%2Ftext%3E%3C%2Fg%3E%3Cg%3E%3Crect%20x%3D%22220%22%20y%3D%22430%22%20width%3D%2236%22%20height%3D%2242%22%20rx%3D%227%22%20fill%3D%22url(%23pad)%22%2F%3E%3Crect%20x%3D%22285%22%20y%3D%22430%22%20width%3D%2236%22%20height%3D%2242%22%20rx%3D%227%22%20fill%3D%22url(%23pad)%22%2F%3E%3Crect%20x%3D%22340%22%20y%3D%22430%22%20width%3D%2236%22%20height%3D%2242%22%20rx%3D%227%22%20fill%3D%22url(%23pad)%22%2F%3E%3Crect%20x%3D%22470%22%20y%3D%22430%22%20width%3D%2246%22%20height%3D%2242%22%20rx%3D%227%22%20fill%3D%22url(%23pad)%22%2F%3E%3Crect%20x%3D%22530%22%20y%3D%22430%22%20width%3D%2246%22%20height%3D%2242%22%20rx%3D%227%22%20fill%3D%22url(%23pad)%22%2F%3E%3Ctext%20x%3D%22238%22%20y%3D%22418%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22monospace%22%20font-size%3D%2211%22%20text-anchor%3D%22middle%22%3ELED%3C%2Ftext%3E%3Ctext%20x%3D%22303%22%20y%3D%22418%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22monospace%22%20font-size%3D%2211%22%20text-anchor%3D%22middle%22%3ETX2%3C%2Ftext%3E%3Ctext%20x%3D%22358%22%20y%3D%22418%22%20fill%3D%22%23e2e8f0%22%20font-family%3D%22monospace%22%20font-size%3D%2211%22%20text-anchor%3D%22middle%22%3ERX2%3C%2Ftext%3E%3Ctext%20x%3D%22493%22%20y%3D%22418%22%20fill%3D%22%23fca5a5%22%20font-family%3D%22monospace%22%20font-size%3D%2212%22%20font-weight%3D%22bold%22%20text-anchor%3D%22middle%22%3EVBAT%3C%2Ftext%3E%3Ctext%20x%3D%22553%22%20y%3D%22418%22%20fill%3D%22%23cbd5e1%22%20font-family%3D%22monospace%22%20font-size%3D%2212%22%20font-weight%3D%22bold%22%20text-anchor%3D%22middle%22%3EGND%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E"
+      },
+      "pins": [
+        {
+          "id": "p-cam",
+          "side": "top",
+          "x": 36.6,
+          "y": 20.5,
+          "name": "CAM",
+          "target": "Камера Walksnail",
+          "category": "video",
+          "wireName": "Жовтий",
+          "wireColor": "#eab308",
+          "note": "Живлення 9V/BEC та відеосигнал."
+        },
+        {
+          "id": "p-vtx",
+          "side": "top",
+          "x": 44.7,
+          "y": 20.5,
+          "name": "TX3",
+          "target": "VTX Walksnail Avatar Ascent",
+          "category": "video",
+          "wireName": "Білий",
+          "wireColor": "#f8fafc",
+          "note": "MSP DisplayPort / OSD на UART3."
+        },
+        {
+          "id": "p-rx",
+          "side": "top",
+          "x": 42.5,
+          "y": 83.5,
+          "name": "RX2",
+          "target": "RX ELRS (CRSF)",
+          "category": "rx",
+          "wireName": "Зелений",
+          "wireColor": "#22c55e",
+          "note": "Телеметрія та керування на UART2."
+        },
+        {
+          "id": "p-srv",
+          "side": "top",
+          "x": 29.8,
+          "y": 83.5,
+          "name": "LED",
+          "target": "Серва 1 (перепризначено)",
+          "category": "servo",
+          "wireName": "Синій",
+          "wireColor": "#38bdf8",
+          "note": "LED_STRIP перепризначено на SERVO 1."
+        },
+        {
+          "id": "p-vbat",
+          "side": "top",
+          "x": 61.6,
+          "y": 83.5,
+          "name": "VBAT",
+          "target": "Живлення VBAT (6S)",
+          "category": "power",
+          "wireName": "Червоний",
+          "wireColor": "#ef4444",
+          "note": "Основний вхід батареї."
+        }
+      ],
+      "cli": "# Betaflight 2026.6 — 8\" Long Range FPV (ICM42688P)\nserial 2 1 115200 57600 0 115200\nserial 1 64 115200 57600 0 115200\n\n# Серва 1 на майданчику LED\nresource LED_STRIP 1 NONE\nresource SERVO 1 A08\nfeature SERVO_TILT\n\n# Failsafe та rxfail\nset failsafe_procedure = AUTO-LAND\nrxfail 0 a 1500\nsave"
+    }
+  ]
+}
