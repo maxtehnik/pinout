@@ -1,6 +1,6 @@
 {
   "selectedDroneId": "drone-lr-8",
-  "pinSize": 24,
+  "pinSize": 30,
   "categories": [
     {
       "id": "power",
@@ -47,8 +47,8 @@
         {
           "id": "p-cam",
           "side": "top",
-          "x": 36.6,
-          "y": 20.5,
+          "x": 36.7,
+          "y": 16.5,
           "name": "CAM",
           "target": "Камера Walksnail",
           "category": "video",
@@ -59,8 +59,8 @@
         {
           "id": "p-vtx",
           "side": "top",
-          "x": 44.7,
-          "y": 20.5,
+          "x": 44.5,
+          "y": 16.6,
           "name": "TX3",
           "target": "VTX Walksnail Avatar Ascent",
           "category": "video",
@@ -71,8 +71,8 @@
         {
           "id": "p-rx",
           "side": "top",
-          "x": 42.5,
-          "y": 83.5,
+          "x": 44.8,
+          "y": 83.7,
           "name": "RX2",
           "target": "RX ELRS (CRSF)",
           "category": "rx",
