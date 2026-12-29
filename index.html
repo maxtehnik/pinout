@@ -732,6 +732,17 @@
           <p class="text-[11px] text-slate-400 mt-1">Потрібен лише для кнопки «Опублікувати в GitHub». Зберігається тільки у твоєму браузері.</p>
         </div>
         <div id="ghSyncStatus" class="hidden rounded-xl bg-[#0f172a] border border-[#334155] p-2.5 text-[11px] text-slate-200"></div>
+        <div class="rounded-xl bg-[#0f172a] border border-[#334155] p-3 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-semibold text-slate-200">Бекапи в GitHub (відкат)</span>
+            <button id="ghListBackupsBtn" type="button" class="px-2.5 py-1 rounded-lg bg-[#1e293b] hover:bg-[#273549] border border-[#334155] text-[11px] text-[#38bdf8] transition">
+              Оновити список
+            </button>
+          </div>
+          <div id="ghBackupsList" class="space-y-1.5 max-h-36 overflow-y-auto text-[11px] text-slate-400">
+            Натисни «Оновити список», щоб побачити збережені версії.
+          </div>
+        </div>
       </div>
 
       <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
@@ -759,6 +770,8 @@
 
       const STORAGE_KEY = 'fc_pinout_manager_final_uk_v1';
       const GH_CONFIG_KEY = 'fc_pinout_github_sync_v1';
+      const BACKUP_DIR = 'backups';
+      const MAX_GITHUB_BACKUPS = 15;
 
       function loadGhConfig() {
         try {
@@ -1594,6 +1607,9 @@
           $('ghTokenInput').value = cfg.token;
           $('ghSyncStatus').classList.add('hidden');
           $('githubSyncModal').classList.remove('hidden');
+          if (cfg.repo && cfg.repo.includes('/')) {
+            loadGithubBackupsList(cfg);
+          }
         });
         $('closeGithubSyncBtn').addEventListener('click', closeModals);
         $('githubSyncModal').addEventListener('click', function (e) {
@@ -1604,6 +1620,137 @@
           saveGhConfig(readGhInputs());
           setGhStatus('Налаштування збережено локально в браузері.', false);
           showToast('Налаштування GitHub збережено');
+        });
+
+        function formatBackupStamp() {
+          const now = new Date();
+          const pad = function (n) { return String(n).padStart(2, '0'); };
+          return (
+            now.getUTCFullYear() + '-' +
+            pad(now.getUTCMonth() + 1) + '-' +
+            pad(now.getUTCDate()) + '_' +
+            pad(now.getUTCHours()) + '-' +
+            pad(now.getUTCMinutes()) + '-' +
+            pad(now.getUTCSeconds()) + 'Z'
+          );
+        }
+
+        async function putGithubFile(cfg, filePath, contentText, message, sha) {
+          const apiUrl = 'https://api.github.com/repos/' + cfg.repo + '/contents/' + filePath.split('/').map(encodeURIComponent).join('/');
+          const headers = {
+            Accept: 'application/vnd.github+json',
+            Authorization: 'Bearer ' + cfg.token,
+            'Content-Type': 'application/json'
+          };
+          const payload = {
+            message: message,
+            content: base64EncodeUnicode(contentText),
+            branch: cfg.branch
+          };
+          if (sha) payload.sha = sha;
+          const res = await fetch(apiUrl, {
+            method: 'PUT',
+            headers: headers,
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status + ' (' + filePath + ')');
+          return res.json();
+        }
+
+        async function loadGithubBackupsList(cfg) {
+          const listEl = $('ghBackupsList');
+          if (!cfg.repo || !cfg.repo.includes('/')) {
+            listEl.textContent = 'Спочатку вкажи репозиторій owner/repo.';
+            return;
+          }
+          listEl.textContent = 'Завантаження списку бекапів...';
+          try {
+            const url = 'https://api.github.com/repos/' + cfg.repo + '/contents/' + BACKUP_DIR + '?ref=' + encodeURIComponent(cfg.branch);
+            const headers = { Accept: 'application/vnd.github+json' };
+            if (cfg.token) headers.Authorization = 'Bearer ' + cfg.token;
+            const res = await fetch(url, { headers: headers, cache: 'no-store' });
+            if (res.status === 404) {
+              listEl.textContent = 'Папка backups/ ще не створена. Вона з’явиться після першої публікації.';
+              return;
+            }
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            const entries = await res.json();
+            const files = (Array.isArray(entries) ? entries : [])
+              .filter(function (f) { return f.type === 'file' && /\.json$/i.test(f.name); })
+              .sort(function (a, b) { return b.name.localeCompare(a.name); })
+              .slice(0, MAX_GITHUB_BACKUPS);
+
+            if (files.length === 0) {
+              listEl.textContent = 'Бекапів поки немає.';
+              return;
+            }
+
+            listEl.innerHTML = '';
+            files.forEach(function (file) {
+              const row = document.createElement('div');
+              row.className = 'flex items-center justify-between gap-2 rounded-lg bg-[#1e293b] border border-[#334155] px-2.5 py-1.5';
+
+              const label = document.createElement('span');
+              label.className = 'font-mono-tech text-slate-200 truncate';
+              label.textContent = file.name;
+
+              const restoreBtn = document.createElement('button');
+              restoreBtn.type = 'button';
+              restoreBtn.className = 'px-2 py-0.5 rounded bg-[#ffbb00]/15 hover:bg-[#ffbb00]/30 border border-[#ffbb00]/40 text-[#ffbb00] font-semibold shrink-0 transition';
+              restoreBtn.textContent = 'Відкотити';
+              restoreBtn.addEventListener('click', async function () {
+                const activeCfg = readGhInputs();
+                if (!activeCfg.token) {
+                  setGhStatus('Для відкату в GitHub потрібен Token (Contents: Read and write).', true);
+                  return;
+                }
+                setGhStatus('Відкат до ' + file.name + '...', false);
+                try {
+                  const fileHeaders = { Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + activeCfg.token };
+                  const rawRes = await fetch(file.download_url + (file.download_url.includes('?') ? '&' : '?') + 't=' + Date.now(), { headers: fileHeaders, cache: 'no-store' });
+                  if (!rawRes.ok) throw new Error('HTTP ' + rawRes.status);
+                  const backupText = await rawRes.text();
+                  const parsed = JSON.parse(backupText);
+                  const normalized = normalizeLoadedState(parsed);
+                  if (!normalized) throw new Error('Невірний формат бекапу');
+
+                  let currentSha = null;
+                  const curUrl = 'https://api.github.com/repos/' + activeCfg.repo + '/contents/' + activeCfg.path.split('/').map(encodeURIComponent).join('/') + '?ref=' + encodeURIComponent(activeCfg.branch);
+                  const curRes = await fetch(curUrl, { headers: fileHeaders, cache: 'no-store' });
+                  if (curRes.ok) {
+                    const curJson = await curRes.json();
+                    currentSha = curJson.sha || null;
+                  }
+
+                  await putGithubFile(
+                    activeCfg,
+                    activeCfg.path,
+                    JSON.stringify(normalized, null, 2),
+                    'Restore ' + activeCfg.path + ' from ' + file.name,
+                    currentSha
+                  );
+
+                  state = normalized;
+                  persist();
+                  renderAll();
+                  setGhStatus('Відкочено до ' + file.name + ' та опубліковано!', false);
+                  showToast('Відкочено до ' + file.name);
+                } catch (err) {
+                  setGhStatus('Помилка відкату: ' + (err && err.message ? err.message : 'невідома'), true);
+                }
+              });
+
+              row.appendChild(label);
+              row.appendChild(restoreBtn);
+              listEl.appendChild(row);
+            });
+          } catch (err) {
+            listEl.textContent = 'Не вдалося завантажити бекапи: ' + (err && err.message ? err.message : 'помилка');
+          }
+        }
+
+        $('ghListBackupsBtn').addEventListener('click', function () {
+          loadGithubBackupsList(readGhInputs());
         });
 
         $('ghPullBtn').addEventListener('click', async function () {
@@ -1666,10 +1813,28 @@
             };
 
             let sha = null;
+            let existingRawText = null;
             const getRes = await fetch(apiUrl + '?ref=' + encodeURIComponent(cfg.branch), { headers: headers, cache: 'no-store' });
             if (getRes.ok) {
               const existing = await getRes.json();
               sha = existing.sha || null;
+              if (existing.content && existing.content.trim()) {
+                existingRawText = base64DecodeUnicode(existing.content);
+              } else if (existing.download_url) {
+                const rawRes = await fetch(existing.download_url + (existing.download_url.includes('?') ? '&' : '?') + 't=' + Date.now(), { cache: 'no-store' });
+                if (rawRes.ok) existingRawText = await rawRes.text();
+              }
+            }
+
+            if (existingRawText && existingRawText.trim()) {
+              const backupPath = BACKUP_DIR + '/db-' + formatBackupStamp() + '.json';
+              await putGithubFile(
+                cfg,
+                backupPath,
+                existingRawText,
+                'Auto-backup before updating ' + cfg.path,
+                null
+              );
             }
 
             const bodyPayload = {
@@ -1686,8 +1851,9 @@
             });
             if (!putRes.ok) throw new Error('HTTP ' + putRes.status);
 
-            setGhStatus('Опубліковано в GitHub! Через ~20–30 сек її побачать усі.', false);
-            showToast('Збережено в GitHub');
+            setGhStatus('Опубліковано в GitHub (+ автобекап у backups/).', false);
+            showToast('Збережено в GitHub з бекапом');
+            loadGithubBackupsList(cfg);
           } catch (err) {
             setGhStatus('Помилка публікації: ' + (err && err.message ? err.message : 'невідома'), true);
           }
