@@ -1697,6 +1697,8 @@
         if (!pin) return;
         inspectPinId = pin.id;
         selectedPinId = pin.id;
+        renderBoard(drone);
+        renderTable(drone);
         const cat = getCategory(pin.category);
         $('inspectCatBadge').textContent = cat.label;
         $('inspectCatBadge').style.background = hexToRgba(cat.color, 0.2);
@@ -2702,6 +2704,7 @@
         (function setupBoardPan() {
           const stage = $('boardStage');
           let isPanning = false;
+          let panMoved = false;
           let panStartX = 0;
           let panStartY = 0;
           let startScrollLeft = 0;
@@ -2712,6 +2715,7 @@
             if (e.target.closest('.pin-marker')) return;
             if (e.button !== 0 && e.pointerType === 'mouse') return;
             isPanning = true;
+            panMoved = false;
             panStartX = e.clientX;
             panStartY = e.clientY;
             startScrollLeft = stage.scrollLeft;
@@ -2724,6 +2728,9 @@
 
           stage.addEventListener('pointermove', function (e) {
             if (!isPanning) return;
+            if (Math.hypot(e.clientX - panStartX, e.clientY - panStartY) > 4) {
+              panMoved = true;
+            }
             stage.scrollLeft = startScrollLeft - (e.clientX - panStartX);
             stage.scrollTop = startScrollTop - (e.clientY - panStartY);
           });
@@ -2732,6 +2739,14 @@
             if (!isPanning) return;
             isPanning = false;
             stage.classList.remove('is-panning');
+            // Якщо це був звичайний клік по пустому місцю (не перетягування) — скидаємо підсвічування
+            if (!panMoved && selectedPinId !== null) {
+              selectedPinId = null;
+              inspectPinId = null;
+              const d = getDrone();
+              renderBoard(d);
+              renderTable(d);
+            }
           }
 
           stage.addEventListener('pointerup', stopPan);
@@ -2742,11 +2757,22 @@
         window.addEventListener('resize', function () { renderToolbar(); });
 
         $('boardCanvas').addEventListener('click', function (e) {
-          if (currentMode !== 'add') return;
-          const rect = $('boardCanvas').getBoundingClientRect();
-          const x = Number(Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100)).toFixed(1));
-          const y = Number(Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100)).toFixed(1));
-          openPinForm(null, { x: x, y: y });
+          if (currentMode === 'add') {
+            const rect = $('boardCanvas').getBoundingClientRect();
+            const x = Number(Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100)).toFixed(1));
+            const y = Number(Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100)).toFixed(1));
+            openPinForm(null, { x: x, y: y });
+            return;
+          }
+
+          // Якщо клік по пустому місцю схеми (не по точці пайки) — скидаємо підсвічування
+          if (!e.target.closest('.pin-marker') && selectedPinId !== null) {
+            selectedPinId = null;
+            inspectPinId = null;
+            const d = getDrone();
+            renderBoard(d);
+            renderTable(d);
+          }
         });
 
         // Категорії
