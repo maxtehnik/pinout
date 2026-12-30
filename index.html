@@ -220,8 +220,8 @@
           <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" />
         </label>
 
-        <button id="resetDemoBtn" type="button" class="px-3 py-2 rounded-xl bg-[#0f172a] hover:bg-red-500/15 border border-[#334155] hover:border-red-500/40 text-xs font-medium text-slate-300 hover:text-red-300 transition">
-          Скинути демо
+        <button id="reloadSharedDbBtn" type="button" title="Перезавантажити актуальну базу db.json (скинути локальні чернетки)" class="px-3 py-2 rounded-xl bg-[#0f172a] hover:bg-[#162032] border border-[#334155] text-xs font-medium text-slate-300 hover:text-white transition">
+          Оновити з бази
         </button>
       </div>
     </div>
@@ -427,8 +427,8 @@
       </div>
       <div class="p-4 border-t border-[#334155] bg-[#182234] flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h3 class="font-bold text-sm text-white">CLI-шпаргалка Betaflight</h3>
-          <p class="text-[11px] text-slate-400">Тільки читання за замовчуванням · натисни «Редагувати» для змін</p>
+          <h3 class="font-bold text-sm text-white">Шпаргалка та важливі нотатки</h3>
+          <p class="text-[11px] text-slate-400">Нюанси збірки, пайки, налаштувань та важливі моменти · натисни «Редагувати» для змін</p>
         </div>
         <div class="flex flex-wrap items-center gap-2 no-print">
           <button id="editCliBtn" type="button" class="px-3 py-1.5 rounded-xl bg-[#0f172a] hover:bg-[#1e293b] border border-[#38bdf8]/50 text-[#38bdf8] text-xs font-semibold transition">
@@ -441,13 +441,13 @@
             Скасувати
           </button>
           <button id="copyCliBtn" type="button" class="px-3 py-1.5 rounded-xl bg-[#0f172a] hover:bg-[#1e293b] border border-[#334155] text-xs font-medium text-slate-200 transition">
-            Копіювати CLI
+            Копіювати
           </button>
         </div>
       </div>
       <div class="p-4 bg-[#0b1120]">
-        <pre id="cliPreBlock" class="m-0 overflow-x-auto text-emerald-300 font-mono-tech text-xs sm:text-sm leading-relaxed whitespace-pre-wrap"><code id="cliCodeView"></code></pre>
-        <textarea id="cliTextarea" rows="11" spellcheck="false" class="hidden w-full rounded-xl bg-[#0f172a] border border-[#334155] p-3 text-emerald-300 font-mono-tech text-xs sm:text-sm leading-relaxed focus:outline-none focus:border-[#ffbb00]"></textarea>
+        <div id="cliPreBlock" class="m-0 overflow-x-auto text-slate-200 text-sm leading-relaxed whitespace-pre-wrap"><span id="cliCodeView"></span></div>
+        <textarea id="cliTextarea" rows="8" placeholder="Запиши тут нюанси збірки, особливості пайки, важливі налаштування, що перевірити перед польотом..." class="hidden w-full rounded-xl bg-[#0f172a] border border-[#334155] p-3 text-slate-100 text-sm leading-relaxed focus:outline-none focus:border-[#ffbb00]"></textarea>
       </div>
     </section>
 
@@ -1592,7 +1592,7 @@
       }
 
       function renderCli(drone) {
-        $('cliCodeView').textContent = drone.cli || '# CLI ще не додано';
+        $('cliCodeView').textContent = drone.cli || 'Нотаток ще немає. Натисни «Редагувати», щоб додати нюанси збірки або важливі моменти.';
         $('cliTextarea').value = drone.cli || '';
         $('cliPreBlock').classList.toggle('hidden', isEditingCli);
         $('cliTextarea').classList.toggle('hidden', !isEditingCli);
@@ -1620,22 +1620,28 @@
           container.innerHTML = '<div class="text-slate-400 py-4 text-center">Почни вводити запит, щоб знайти дрон, MCU, пін або пристрій.</div>';
           return;
         }
+
         const results = [];
-        state.drones.forEach(function (d) {
-          const droneHay = [d.name, d.mcu, d.description, d.cli].join(' ').toLowerCase();
+        state.drones.forEach(function (drone) {
+          const droneHay = [drone.name, drone.mcu, drone.description, drone.cli].join(' ').toLowerCase();
           if (droneHay.includes(q)) {
-            results.push({ type: 'drone', drone: d, title: d.name, subtitle: 'Дрон' + (d.mcu ? ' · MCU: ' + d.mcu : '') });
+            results.push({
+              type: 'drone',
+              drone: drone,
+              title: drone.name,
+              subtitle: (drone.mcu ? 'MCU: ' + drone.mcu + ' · ' : '') + (drone.pins ? drone.pins.length : 0) + ' точок'
+            });
           }
-          (d.pins || []).forEach(function (p) {
-            const cat = getCategory(p.category);
-            const pinHay = [p.name, p.target, p.note, p.wireName, cat.label].join(' ').toLowerCase();
+          (drone.pins || []).forEach(function (pin) {
+            const cat = getCategory(pin.category);
+            const pinHay = [pin.name, pin.target, pin.note, pin.wireName, cat.label].join(' ').toLowerCase();
             if (pinHay.includes(q)) {
               results.push({
                 type: 'pin',
-                drone: d,
-                pin: p,
-                title: p.name + ' → ' + (p.target || '—'),
-                subtitle: d.name + ' · ' + cat.label + ' · ' + (p.side === 'bottom' ? 'Знизу' : 'Зверху')
+                drone: drone,
+                pin: pin,
+                title: pin.name + ' → ' + (pin.target || '—'),
+                subtitle: drone.name + ' · ' + cat.label + ' (' + (pin.side === 'bottom' ? 'Знизу' : 'Зверху') + ')'
               });
             }
           });
@@ -1750,30 +1756,47 @@
           e.returnValue = '';
         });
 
-        // Автоматичне підвантаження спільного ./db.json при відкритті
-        fetch('./db.json?t=' + Date.now(), { cache: 'no-store' })
-          .then(function (res) {
-            if (!res.ok) return null;
-            return res.json();
-          })
-          .then(function (remoteData) {
-            const normalized = normalizeLoadedState(remoteData);
-            if (!normalized) return;
-            state = normalized;
-            applyDroneFromHash();
-            persist(true);
-            markClean();
-            renderAll();
-            showToast('Завантажено спільну базу db.json');
-          })
-          .catch(function () {});
+        function fetchSharedDb(showNotify) {
+          return fetch('./db.json?t=' + Date.now(), { cache: 'no-store' })
+            .then(function (res) {
+              if (!res.ok) return null;
+              return res.json();
+            })
+            .then(function (remoteData) {
+              const normalized = normalizeLoadedState(remoteData);
+              if (!normalized) return false;
+              state = normalized;
+              applyDroneFromHash();
+              selectedPinId = null;
+              activeCategoryFilter = null;
+              isEditingDrone = false;
+              isEditingCli = false;
+              isEditingCategories = false;
+              currentSide = 'top';
+              persist(true);
+              markClean();
+              renderAll();
+              if (showNotify) showToast('Завантажено актуальну базу db.json');
+              return true;
+            })
+            .catch(function () {
+              return false;
+            });
+        }
 
+        // Автоматичне підвантаження спільного ./db.json при відкритті
+        fetchSharedDb(true);
+
+        // GitHub Sync
         function setGhStatus(text, isError) {
           const el = $('ghSyncStatus');
           el.textContent = text;
-          el.classList.remove('hidden', 'text-red-300', 'border-red-500/40', 'text-emerald-300', 'border-emerald-500/40');
-          if (isError) el.classList.add('text-red-300', 'border-red-500/40');
-          else el.classList.add('text-emerald-300', 'border-emerald-500/40');
+          el.classList.remove('hidden', 'text-red-400', 'text-slate-200', 'border-red-500/40', 'border-[#334155]');
+          if (isError) {
+            el.classList.add('text-red-400', 'border-red-500/40');
+          } else {
+            el.classList.add('text-slate-200', 'border-[#334155]');
+          }
         }
 
         function readGhInputs() {
@@ -2218,17 +2241,10 @@
           showToast('Дрон створено');
         });
 
-        $('resetDemoBtn').addEventListener('click', function () {
-          state = createDemoState();
-          selectedPinId = null;
-          activeCategoryFilter = null;
-          isEditingDrone = false;
-          isEditingCli = false;
-          isEditingCategories = false;
-          currentSide = 'top';
-          persist();
-          renderAll();
-          showToast('Відновлено демо-збірку');
+        $('reloadSharedDbBtn').addEventListener('click', function () {
+          fetchSharedDb(true).then(function (ok) {
+            if (!ok) showToast('Не вдалося завантажити db.json');
+          });
         });
 
         $('exportJsonBtn').addEventListener('click', function () {
