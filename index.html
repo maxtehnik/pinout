@@ -2700,6 +2700,44 @@
         $('zoomInBtn').addEventListener('click', function () { zoom = Math.min(2.2, Number((zoom + 0.15).toFixed(2))); renderToolbar(); });
         $('zoomOutBtn').addEventListener('click', function () { zoom = Math.max(0.6, Number((zoom - 0.15).toFixed(2))); renderToolbar(); });
 
+        // Інтерактивний Zoom коліщатком миші (як на картах) з прив’язкою до курсора
+        (function setupWheelZoom() {
+          const stage = $('boardStage');
+          const wrapper = $('boardZoomWrapper');
+
+          stage.addEventListener('wheel', function (e) {
+            // Дозволяємо zoom коліщатком прямо над схемою або з Ctrl + Wheel
+            const overBoard = Boolean(e.target.closest('#boardCanvas')) || e.ctrlKey;
+            if (!overBoard) return;
+
+            e.preventDefault();
+
+            const prevZoom = zoom;
+            const delta = e.deltaY < 0 ? 0.12 : -0.12;
+            const nextZoom = Math.min(3.0, Math.max(0.5, Number((prevZoom + delta).toFixed(2))));
+            if (nextZoom === prevZoom) return;
+
+            // Координати курсора відносно контейнера прокрутки та самої плати до зміни масштабу
+            const stageRect = stage.getBoundingClientRect();
+            const wrapRect = wrapper.getBoundingClientRect();
+            const cursorInStageX = e.clientX - stageRect.left;
+            const cursorInStageY = e.clientY - stageRect.top;
+            const relX = wrapRect.width > 0 ? (e.clientX - wrapRect.left) / wrapRect.width : 0.5;
+            const relY = wrapRect.height > 0 ? (e.clientY - wrapRect.top) / wrapRect.height : 0.5;
+
+            zoom = nextZoom;
+            renderToolbar();
+
+            // Після оновлення ширини зміщуємо прокрутку так, щоб точка під курсором залишилась на місці
+            const newWrapRect = wrapper.getBoundingClientRect();
+            const newTargetInContentX = (newWrapRect.left - stageRect.left) + stage.scrollLeft + relX * newWrapRect.width;
+            const newTargetInContentY = (newWrapRect.top - stageRect.top) + stage.scrollTop + relY * newWrapRect.height;
+
+            stage.scrollLeft = Math.max(0, Math.round(newTargetInContentX - cursorInStageX));
+            stage.scrollTop = Math.max(0, Math.round(newTargetInContentY - cursorInStageY));
+          }, { passive: false });
+        })();
+
         // Перетягування (pan) схеми мишкою/тачем у режимі «Огляд»
         (function setupBoardPan() {
           const stage = $('boardStage');
