@@ -43,10 +43,13 @@
       background-color: #0b1120;
     }
 
-    @keyframes pinPulse {
-      0% { box-shadow: 0 0 0 0 rgba(255, 187, 0, 0.75); }
-      70% { box-shadow: 0 0 0 11px rgba(255, 187, 0, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(255, 187, 0, 0); }
+    .board-stage.can-pan {
+      cursor: grab;
+    }
+
+    .board-stage.is-panning {
+      cursor: grabbing;
+      user-select: none;
     }
 
     .pin-marker {
@@ -375,10 +378,10 @@
         <span class="font-mono-tech text-[11px]">Сторона: <strong id="sideStatusText" class="text-[#ffbb00]">Зверху</strong></span>
       </div>
 
-      <div class="board-stage p-4 sm:p-6 overflow-auto max-h-[68vh] flex items-center justify-center">
-        <div id="boardZoomWrapper" class="relative inline-block transition-transform duration-150 origin-center">
-          <div id="boardCanvas" class="relative inline-block rounded-2xl overflow-hidden shadow-2xl border border-[#334155] bg-[#0b1120] max-w-full">
-            <img id="boardImage" alt="Схема польотного контролера" class="block max-w-[92vw] lg:max-w-[820px] w-full h-auto select-none pointer-events-none" draggable="false" />
+      <div id="boardStage" class="board-stage p-4 sm:p-6 overflow-auto max-h-[68vh] flex">
+        <div id="boardZoomWrapper" class="relative m-auto shrink-0">
+          <div id="boardCanvas" class="relative block w-full rounded-2xl overflow-hidden shadow-2xl border border-[#334155] bg-[#0b1120]">
+            <img id="boardImage" alt="Схема польотного контролера" class="block w-full h-auto select-none pointer-events-none" draggable="false" />
             <div id="pinsLayer" class="absolute inset-0"></div>
           </div>
         </div>
@@ -1390,12 +1393,13 @@
         canvas.classList.toggle('mode-delete', currentMode === 'delete');
 
         const hints = {
-          view: 'Режим «Огляд»: перетягування заблоковано. Клік по точці відкриває картку.',
+          view: 'Режим «Огляд»: перетягуйте схему мишкою, а клік по точці відкриває картку.',
           move: 'Режим «Рухати»: перетягуйте точки мишкою або тачем.',
           add: 'Режим «+ Додати точку»: клікніть по платі, щоб поставити точку.',
           delete: 'Режим «Видалити точку»: клікніть по точці, щоб видалити її.'
         };
         $('modeStatusText').textContent = hints[currentMode];
+        $('boardStage').classList.toggle('can-pan', currentMode === 'view');
 
         const size = state.pinSize;
         $('pinSizeSlider').value = String(size);
@@ -1404,7 +1408,13 @@
         $('pinsLayer').style.setProperty('--pin-font-size', Math.max(7, Math.round(size * 0.36)) + 'px');
 
         $('zoomValue').textContent = Math.round(zoom * 100) + '%';
-        $('boardZoomWrapper').style.transform = 'scale(' + zoom + ')';
+        const baseWidth = Math.min(820, Math.round(window.innerWidth * 0.88));
+        const zoomedWidth = Math.round(baseWidth * zoom);
+        const zoomWrapper = $('boardZoomWrapper');
+        zoomWrapper.style.width = zoomedWidth + 'px';
+        zoomWrapper.style.minWidth = zoomedWidth + 'px';
+        zoomWrapper.style.maxWidth = 'none';
+        zoomWrapper.style.transform = '';
       }
 
       function renderLegend() {
@@ -2687,6 +2697,49 @@
 
         $('zoomInBtn').addEventListener('click', function () { zoom = Math.min(2.2, Number((zoom + 0.15).toFixed(2))); renderToolbar(); });
         $('zoomOutBtn').addEventListener('click', function () { zoom = Math.max(0.6, Number((zoom - 0.15).toFixed(2))); renderToolbar(); });
+
+        // Перетягування (pan) схеми мишкою/тачем у режимі «Огляд»
+        (function setupBoardPan() {
+          const stage = $('boardStage');
+          let isPanning = false;
+          let panStartX = 0;
+          let panStartY = 0;
+          let startScrollLeft = 0;
+          let startScrollTop = 0;
+
+          stage.addEventListener('pointerdown', function (e) {
+            if (currentMode !== 'view') return;
+            if (e.target.closest('.pin-marker')) return;
+            if (e.button !== 0 && e.pointerType === 'mouse') return;
+            isPanning = true;
+            panStartX = e.clientX;
+            panStartY = e.clientY;
+            startScrollLeft = stage.scrollLeft;
+            startScrollTop = stage.scrollTop;
+            stage.classList.add('is-panning');
+            if (stage.setPointerCapture) {
+              try { stage.setPointerCapture(e.pointerId); } catch (_) {}
+            }
+          });
+
+          stage.addEventListener('pointermove', function (e) {
+            if (!isPanning) return;
+            stage.scrollLeft = startScrollLeft - (e.clientX - panStartX);
+            stage.scrollTop = startScrollTop - (e.clientY - panStartY);
+          });
+
+          function stopPan() {
+            if (!isPanning) return;
+            isPanning = false;
+            stage.classList.remove('is-panning');
+          }
+
+          stage.addEventListener('pointerup', stopPan);
+          stage.addEventListener('pointercancel', stopPan);
+          stage.addEventListener('pointerleave', stopPan);
+        })();
+
+        window.addEventListener('resize', function () { renderToolbar(); });
 
         $('boardCanvas').addEventListener('click', function (e) {
           if (currentMode !== 'add') return;
