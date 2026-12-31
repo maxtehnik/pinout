@@ -314,62 +314,60 @@
           </div>
         </div>
         <div>
-          <label for="droneDescInput" class="block text-xs font-medium text-slate-300 mb-1">Короткий опис</label>
+          <label for="droneDescInput" class="block text-xs font-medium text-slate-300 mb-1">Опис збірки</label>
           <textarea id="droneDescInput" rows="3" class="w-full px-3.5 py-2 rounded-xl bg-[#0f172a] border border-[#334155] text-sm text-slate-200 focus:outline-none focus:border-[#38bdf8]"></textarea>
         </div>
         <div class="flex justify-end gap-2">
           <button id="cancelDroneEditBtn" type="button" class="px-4 py-2 rounded-xl bg-[#0f172a] border border-[#334155] text-xs font-semibold text-slate-300 hover:text-white transition">
             Скасувати
           </button>
-          <button type="submit" class="px-4 py-2 rounded-xl bg-[#ffbb00] hover:bg-amber-300 text-[#0f172a] text-xs font-bold transition">
-            Зберегти
+          <button type="submit" class="px-5 py-2 rounded-xl bg-[#ffbb00] hover:bg-amber-300 text-[#0f172a] text-xs font-bold transition">
+            Зберегти зміни
           </button>
         </div>
       </form>
     </section>
 
-    <!-- 3. Секція схеми польотного контролера -->
+    <!-- 3. Інтерактивна схема плати -->
     <section id="boardSection" class="rounded-2xl bg-[#1e293b] border border-[#334155] overflow-hidden shadow-xl">
-      <div class="p-4 border-b border-[#334155] bg-[#182234] flex flex-wrap items-center justify-between gap-3 no-print">
+      <div class="p-3 sm:p-4 border-b border-[#334155] bg-[#182234] flex flex-wrap items-center justify-between gap-2.5 no-print">
         <div class="flex flex-wrap items-center gap-2">
           <div class="inline-flex rounded-xl bg-[#0f172a] p-1 border border-[#334155]">
             <button id="sideTopBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition">Зверху</button>
             <button id="sideBottomBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition">Знизу</button>
           </div>
-
           <div class="inline-flex flex-wrap rounded-xl bg-[#0f172a] p-1 border border-[#334155] gap-1">
             <button id="modeViewBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition">Огляд</button>
             <button id="modeMoveBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition">Рухати</button>
             <button id="modeAddBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition">+ Додати точку</button>
             <button id="modeDeleteBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition">Видалити точку</button>
           </div>
-
-          <div class="inline-flex items-center gap-2 rounded-xl bg-[#0f172a] px-3 py-1.5 border border-[#334155]">
-            <label for="pinSizeSlider" class="text-xs text-slate-300 whitespace-nowrap">Розмір:</label>
-            <input id="pinSizeSlider" type="range" min="14" max="40" step="1" value="24" class="w-20 sm:w-24 accent-[#38bdf8] cursor-pointer" />
-            <span id="pinSizeValue" class="text-xs font-mono-tech text-[#ffbb00] min-w-[34px] text-right">24px</span>
-          </div>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-          <button id="changePhotoBtn" type="button" class="px-3 py-1.5 rounded-xl bg-[#0f172a] hover:bg-[#1e293b] border border-[#334155] text-xs font-medium text-slate-200 transition">
-            Змінити фото
+          <label class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-[#0f172a] border border-[#334155] text-xs text-slate-300">
+            <span>Точка:</span>
+            <input id="pinSizeSlider" type="range" min="14" max="40" value="24" class="w-16 sm:w-20 accent-[#ffbb00] cursor-pointer" />
+            <strong id="pinSizeValue" class="font-mono-tech text-[#ffbb00] w-8 text-right">24px</strong>
+          </label>
+          <div class="inline-flex items-center rounded-xl bg-[#0f172a] border border-[#334155] overflow-hidden">
+            <button id="zoomOutBtn" type="button" title="Зменшити" class="px-2.5 py-1.5 text-slate-300 hover:text-white hover:bg-[#1e293b] text-xs font-bold transition">−</button>
+            <span id="zoomValue" class="px-2 text-[11px] font-mono-tech text-[#38bdf8]">100%</span>
+            <button id="zoomInBtn" type="button" title="Збільшити" class="px-2.5 py-1.5 text-slate-300 hover:text-white hover:bg-[#1e293b] text-xs font-bold transition">+</button>
+          </div>
+          <button id="changePhotoBtn" type="button" class="px-3 py-1.5 rounded-xl bg-[#0f172a] hover:bg-[#162032] border border-[#334155] text-xs font-medium text-slate-200 transition">
+            Фото плати
           </button>
           <input id="photoUploadInput" type="file" accept="image/*" class="hidden" />
-          <button id="openSvgGenBtn" type="button" class="px-3 py-1.5 rounded-xl bg-[#ffbb00]/15 hover:bg-[#ffbb00]/25 border border-[#ffbb00]/50 text-xs font-semibold text-[#ffbb00] transition">
-            Згенерувати SVG
+          <button id="openSvgGenBtn" type="button" class="px-3 py-1.5 rounded-xl bg-[#38bdf8]/15 hover:bg-[#38bdf8]/25 border border-[#38bdf8]/40 text-xs font-semibold text-[#38bdf8] transition">
+            Генератор SVG
           </button>
-          <button id="downloadSvgBtn" type="button" class="px-3 py-1.5 rounded-xl bg-[#0f172a] hover:bg-[#1e293b] border border-[#38bdf8]/40 text-xs font-medium text-[#38bdf8] transition">
+          <button id="downloadSvgBtn" type="button" class="px-3 py-1.5 rounded-xl bg-[#0f172a] hover:bg-[#162032] border border-[#334155] text-xs font-medium text-slate-200 transition">
             Завантажити SVG
           </button>
-          <button id="resetSvgBtn" type="button" class="px-3 py-1.5 rounded-xl bg-[#0f172a] hover:bg-[#1e293b] border border-[#334155] text-xs font-medium text-slate-300 transition">
+          <button id="resetSvgBtn" type="button" class="px-3 py-1.5 rounded-xl bg-[#0f172a] hover:bg-[#162032] border border-[#334155] text-xs font-medium text-slate-400 hover:text-white transition">
             Скинути SVG
           </button>
-          <div class="inline-flex items-center rounded-xl bg-[#0f172a] border border-[#334155] overflow-hidden">
-            <button id="zoomOutBtn" type="button" class="px-2.5 py-1.5 text-xs text-slate-300 hover:bg-[#1e293b] transition">−</button>
-            <span id="zoomValue" class="px-2 text-xs font-mono-tech text-slate-200 min-w-[48px] text-center">100%</span>
-            <button id="zoomInBtn" type="button" class="px-2.5 py-1.5 text-xs text-slate-300 hover:bg-[#1e293b] transition">+</button>
-          </div>
         </div>
       </div>
 
@@ -378,7 +376,7 @@
         <span class="font-mono-tech text-[11px]">Сторона: <strong id="sideStatusText" class="text-[#ffbb00]">Зверху</strong></span>
       </div>
 
-      <div id="boardStage" class="board-stage p-4 sm:p-6 overflow-auto max-h-[68vh] flex">
+      <div id="boardStage" class="board-stage p-4 sm:p-6 overflow-auto max-h-[85vh] flex">
         <div id="boardZoomWrapper" class="relative m-auto shrink-0">
           <div id="boardCanvas" class="relative block w-full rounded-2xl overflow-hidden shadow-2xl border border-[#334155] bg-[#0b1120]">
             <img id="boardImage" alt="Схема польотного контролера" class="block w-full h-auto select-none pointer-events-none" draggable="false" />
@@ -670,62 +668,85 @@
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div>
-          <label for="svgMcuSelect" class="block text-xs font-medium text-slate-300 mb-1">Мікроконтролер (MCU / Чип)</label>
+          <label for="svgMcuSelect" class="block text-xs font-medium text-slate-300 mb-1">Мікроконтролер (MCU)</label>
           <select id="svgMcuSelect" class="w-full px-3 py-2 rounded-xl bg-[#0f172a] border border-[#334155] text-sm font-mono-tech text-[#38bdf8] focus:outline-none focus:border-[#38bdf8]">
             <option value="STM32F405RGT6">STM32F405RGT6</option>
+            <option value="STM32F411CEU6">STM32F411CEU6</option>
             <option value="STM32F722RET6">STM32F722RET6</option>
-            <option value="STM32F745VG">STM32F745VG</option>
+            <option value="STM32F745VGT6">STM32F745VGT6</option>
             <option value="STM32H743VIH6">STM32H743VIH6</option>
             <option value="AT32F435RGT7">AT32F435RGT7</option>
             <option value="__custom__">Інший (ввести вручну)</option>
           </select>
         </div>
         <div>
-          <label for="svgCustomMcuInput" class="block text-xs font-medium text-slate-300 mb-1">Назва / маркування MCU (редагована)</label>
-          <input id="svgCustomMcuInput" type="text" placeholder="Напр. STM32F405RGT6 або AT32F435" class="w-full px-3 py-2 rounded-xl bg-[#0f172a] border border-[#334155] text-sm font-mono-tech text-[#ffbb00] focus:outline-none focus:border-[#ffbb00]" />
+          <label for="svgCustomMcuInput" class="block text-xs font-medium text-slate-300 mb-1">Маркування MCU на схемі</label>
+          <input id="svgCustomMcuInput" type="text" value="STM32F405RGT6" placeholder="Напр. STM32F405RGT6" class="w-full px-3 py-2 rounded-xl bg-[#0f172a] border border-[#334155] text-sm font-mono-tech text-white focus:outline-none focus:border-[#ffbb00]" />
         </div>
       </div>
 
-      <div class="rounded-xl bg-[#0f172a] border border-[#334155] p-3 space-y-2.5 text-xs">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <label class="flex items-center gap-2 cursor-pointer text-slate-200 font-medium">
-            <input id="svgOptPower" type="checkbox" checked class="accent-[#ffbb00] rounded" />
-            <span>Живлення <span class="text-slate-500 font-mono-tech">(BAT, GND, 5V, 4V5, 9V)</span></span>
-          </label>
+      <div class="rounded-xl bg-[#0f172a] border border-[#334155] p-3 space-y-3 text-xs">
+        <!-- Живлення -->
+        <div class="space-y-1.5">
+          <div class="text-slate-300 font-semibold">Живлення</div>
+          <div class="flex flex-wrap gap-x-3 gap-y-1.5">
+            <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-200"><input type="checkbox" class="svg-pin-power accent-[#ffbb00] rounded" value="BAT" checked /><span>BAT</span></label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-200"><input type="checkbox" class="svg-pin-power accent-[#ffbb00] rounded" value="GND" checked /><span>GND</span></label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-200"><input type="checkbox" class="svg-pin-power accent-[#ffbb00] rounded" value="5V" checked /><span>5V</span></label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-200"><input type="checkbox" class="svg-pin-power accent-[#ffbb00] rounded" value="4V5" checked /><span>4V5</span></label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-200"><input type="checkbox" class="svg-pin-power accent-[#ffbb00] rounded" value="9V" checked /><span>9V</span></label>
+          </div>
         </div>
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <label class="flex items-center gap-2 cursor-pointer text-slate-300 hover:text-white">
-            <input id="svgOptUart" type="checkbox" checked class="accent-[#ffbb00] rounded" />
-            <span>UART-и <span class="text-slate-500 font-mono-tech">(T/R пари)</span></span>
-          </label>
-          <select id="svgUartCount" class="px-2 py-1 rounded-lg bg-[#1e293b] border border-[#334155] text-[11px] text-slate-200">
-            <option value="1">1 (T1/R1)</option>
-            <option value="2">2 (T1/R1, T2/R2)</option>
-            <option value="3">3 (T1–T3)</option>
-            <option value="4" selected>4 (T1–T4)</option>
-            <option value="5">5 (T1–T4, T6/R6)</option>
-            <option value="6">6 (T1–T6)</option>
-          </select>
+
+        <!-- UART-и -->
+        <div class="space-y-1.5 pt-2 border-t border-[#334155]/60">
+          <div class="text-slate-300 font-semibold">UART-и <span class="text-slate-500 font-normal">(T/R пари)</span></div>
+          <div class="flex flex-wrap gap-x-3 gap-y-1.5 font-mono-tech">
+            <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-200"><input type="checkbox" class="svg-pin-uart accent-[#ffbb00] rounded" value="1" checked /><span>T1/R1</span></label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-200"><input type="checkbox" class="svg-pin-uart accent-[#ffbb00] rounded" value="2" checked /><span>T2/R2</span></label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-200"><input type="checkbox" class="svg-pin-uart accent-[#ffbb00] rounded" value="3" checked /><span>T3/R3</span></label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-200"><input type="checkbox" class="svg-pin-uart accent-[#ffbb00] rounded" value="4" checked /><span>T4/R4</span></label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-200"><input type="checkbox" class="svg-pin-uart accent-[#ffbb00] rounded" value="5" /><span>T5/R5</span></label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-200"><input type="checkbox" class="svg-pin-uart accent-[#ffbb00] rounded" value="6" /><span>T6/R6</span></label>
+          </div>
         </div>
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <label class="flex items-center gap-2 cursor-pointer text-slate-300 hover:text-white">
-            <input id="svgOptMotors" type="checkbox" checked class="accent-[#ffbb00] rounded" />
-            <span>Мотори <span class="text-slate-500 font-mono-tech">(M1–M4 / M1–M8)</span></span>
-          </label>
-          <select id="svgMotorCount" class="px-2 py-1 rounded-lg bg-[#1e293b] border border-[#334155] text-[11px] text-slate-200">
-            <option value="4" selected>M1–M4</option>
-            <option value="6">M1–M6</option>
-            <option value="8">M1–M8</option>
-          </select>
+
+        <!-- Мотори -->
+        <div class="space-y-1.5 pt-2 border-t border-[#334155]/60">
+          <div class="text-slate-300 font-semibold">Мотори</div>
+          <div class="flex flex-wrap gap-x-3 gap-y-1.5 font-mono-tech">
+            <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-200"><input type="checkbox" class="svg-pin-motor accent-[#ffbb00] rounded" value="M1" checked /><span>M1</span></label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-200"><input type="checkbox" class="svg-pin-motor accent-[#ffbb00] rounded" value="M2" checked /><span>M2</span></label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-200"><input type="checkbox" class="svg-pin-motor accent-[#ffbb00] rounded" value="M3" checked /><span>M3</span></label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-200"><input type="checkbox" class="svg-pin-motor accent-[#ffbb00] rounded" value="M4" checked /><span>M4</span></label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-200"><input type="checkbox" class="svg-pin-motor accent-[#ffbb00] rounded" value="M5" /><span>M5</span></label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-200"><input type="checkbox" class="svg-pin-motor accent-[#ffbb00] rounded" value="M6" /><span>M6</span></label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-200"><input type="checkbox" class="svg-pin-motor accent-[#ffbb00] rounded" value="M7" /><span>M7</span></label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-200"><input type="checkbox" class="svg-pin-motor accent-[#ffbb00] rounded" value="M8" /><span>M8</span></label>
+          </div>
         </div>
-        <label class="flex items-center gap-2 cursor-pointer text-slate-300 hover:text-white">
-          <input id="svgOptVideo" type="checkbox" checked class="accent-[#ffbb00] rounded" />
-          <span>Відео / Периферія <span class="text-slate-500 font-mono-tech">(CAM, VTX, LED, BZ+, BZ-, RSSI)</span></span>
-        </label>
-        <label class="flex items-center gap-2 cursor-pointer text-slate-300 hover:text-white">
-          <input id="svgOptServo" type="checkbox" checked class="accent-[#ffbb00] rounded" />
-          <span>Серва <span class="text-slate-500 font-mono-tech">(S1, S2)</span></span>
-        </label>
+
+        <!-- Відео / Периферія -->
+        <div class="space-y-1.5 pt-2 border-t border-[#334155]/60">
+          <div class="text-slate-300 font-semibold">Відео / Периферія</div>
+          <div class="flex flex-wrap gap-x-3 gap-y-1.5 font-mono-tech">
+            <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-200"><input type="checkbox" class="svg-pin-video accent-[#ffbb00] rounded" value="CAM" checked /><span>CAM</span></label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-200"><input type="checkbox" class="svg-pin-video accent-[#ffbb00] rounded" value="VTX" checked /><span>VTX</span></label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-200"><input type="checkbox" class="svg-pin-video accent-[#ffbb00] rounded" value="LED" checked /><span>LED</span></label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-200"><input type="checkbox" class="svg-pin-video accent-[#ffbb00] rounded" value="BZ+" checked /><span>BZ+</span></label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-200"><input type="checkbox" class="svg-pin-video accent-[#ffbb00] rounded" value="BZ-" checked /><span>BZ-</span></label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-200"><input type="checkbox" class="svg-pin-video accent-[#ffbb00] rounded" value="RSSI" checked /><span>RSSI</span></label>
+          </div>
+        </div>
+
+        <!-- Серва -->
+        <div class="space-y-1.5 pt-2 border-t border-[#334155]/60">
+          <div class="text-slate-300 font-semibold">Серва</div>
+          <div class="flex flex-wrap gap-x-3 gap-y-1.5 font-mono-tech">
+            <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-200"><input type="checkbox" class="svg-pin-servo accent-[#ffbb00] rounded" value="S1" checked /><span>S1</span></label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-200"><input type="checkbox" class="svg-pin-servo accent-[#ffbb00] rounded" value="S2" checked /><span>S2</span></label>
+          </div>
+        </div>
       </div>
 
       <div class="rounded-xl bg-[#0f172a] border border-[#334155] p-3 space-y-2.5">
@@ -1415,7 +1436,8 @@
         $('pinsLayer').style.setProperty('--pin-font-size', Math.max(7, Math.round(size * 0.36)) + 'px');
 
         $('zoomValue').textContent = Math.round(zoom * 100) + '%';
-        const baseWidth = Math.min(820, Math.round(window.innerWidth * 0.88));
+        const maxWidthByHeight = Math.round(window.innerHeight * 0.78 * 1.42);
+        const baseWidth = Math.min(820, Math.round(window.innerWidth * 0.88), maxWidthByHeight);
         const zoomedWidth = Math.round(baseWidth * zoom);
         const zoomWrapper = $('boardZoomWrapper');
         zoomWrapper.style.width = zoomedWidth + 'px';
@@ -2608,35 +2630,33 @@
         $('svgGenForm').addEventListener('submit', function (e) {
           e.preventDefault();
           const selectedPins = [];
-          if ($('svgOptPower').checked) {
-            ['BAT', 'GND', '5V', '4V5', '9V'].forEach(function (n) {
-              selectedPins.push({ name: n, target: '', category: 'power', side: currentSide, edge: 'bottom', isCustom: false });
-            });
-          }
-          if ($('svgOptUart').checked) {
-            const count = Number($('svgUartCount').value) || 4;
-            const pairs = [['T1', 'R1'], ['T2', 'R2'], ['T3', 'R3'], ['T4', 'R4'], ['T5', 'R5'], ['T6', 'R6']];
-            for (let i = 0; i < Math.min(count, pairs.length); i++) {
-              selectedPins.push({ name: pairs[i][0], target: '', category: 'uart', side: currentSide, edge: 'top', isCustom: false });
-              selectedPins.push({ name: pairs[i][1], target: '', category: 'uart', side: currentSide, edge: 'top', isCustom: false });
-            }
-          }
-          if ($('svgOptMotors').checked) {
-            const mCount = Number($('svgMotorCount').value) || 4;
-            for (let m = 1; m <= mCount; m++) {
-              selectedPins.push({ name: 'M' + m, target: '', category: 'other', side: currentSide, edge: 'left', isCustom: false });
-            }
-          }
-          if ($('svgOptVideo').checked) {
-            ['CAM', 'VTX', 'LED', 'BZ+', 'BZ-', 'RSSI'].forEach(function (n) {
-              selectedPins.push({ name: n, target: '', category: 'video', side: currentSide, edge: 'right', isCustom: false });
-            });
-          }
-          if ($('svgOptServo').checked) {
-            ['S1', 'S2'].forEach(function (n) {
-              selectedPins.push({ name: n, target: '', category: 'servo', side: currentSide, edge: 'right', isCustom: false });
-            });
-          }
+
+          // Живлення — кожен пін окремо
+          document.querySelectorAll('.svg-pin-power:checked').forEach(function (cb) {
+            selectedPins.push({ name: cb.value, target: '', category: 'power', side: currentSide, edge: 'bottom', isCustom: false });
+          });
+
+          // UART-и — кожна пара T/R окремо
+          document.querySelectorAll('.svg-pin-uart:checked').forEach(function (cb) {
+            const num = cb.value;
+            selectedPins.push({ name: 'T' + num, target: '', category: 'uart', side: currentSide, edge: 'top', isCustom: false });
+            selectedPins.push({ name: 'R' + num, target: '', category: 'uart', side: currentSide, edge: 'top', isCustom: false });
+          });
+
+          // Мотори — кожен окремо
+          document.querySelectorAll('.svg-pin-motor:checked').forEach(function (cb) {
+            selectedPins.push({ name: cb.value, target: '', category: 'other', side: currentSide, edge: 'left', isCustom: false });
+          });
+
+          // Відео / Периферія — кожен пін окремо
+          document.querySelectorAll('.svg-pin-video:checked').forEach(function (cb) {
+            selectedPins.push({ name: cb.value, target: '', category: 'video', side: currentSide, edge: 'right', isCustom: false });
+          });
+
+          // Серва — кожна окремо
+          document.querySelectorAll('.svg-pin-servo:checked').forEach(function (cb) {
+            selectedPins.push({ name: cb.value, target: '', category: 'servo', side: currentSide, edge: 'right', isCustom: false });
+          });
 
           customSvgPinsDraft.forEach(function (item) {
             const cleanName = String(item.name || '').trim();
