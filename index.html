@@ -558,6 +558,13 @@
           </div>
         </div>
       </div>
+      <div class="rounded-xl bg-[#0f172a] border border-[#334155] p-3 flex flex-wrap items-center justify-between gap-2">
+        <label class="flex items-center gap-2 cursor-pointer text-xs text-slate-200">
+          <input id="pinUseCustomColorCheckbox" type="checkbox" class="accent-[#ffbb00] w-4 h-4 rounded" />
+          <span>Власний колір точки на схемі (замість кольору категорії)</span>
+        </label>
+        <input id="pinCustomColorInput" type="color" value="#1e293b" disabled class="w-10 h-8 rounded-lg bg-[#1e293b] border border-[#334155] cursor-pointer p-0.5 disabled:opacity-40" />
+      </div>
       <div>
         <label for="pinNoteInput" class="block text-xs font-medium text-slate-300 mb-1">Примітка</label>
         <textarea id="pinNoteInput" rows="2" class="w-full px-3 py-2 rounded-xl bg-[#0f172a] border border-[#334155] text-sm text-slate-200 focus:outline-none focus:border-[#38bdf8]"></textarea>
@@ -1486,13 +1493,14 @@
 
         drone.pins.filter(function (p) { return p.side === currentSide; }).forEach(function (pin) {
           const cat = getCategory(pin.category);
+          const pinBgColor = pin.customColor || cat.color;
           const marker = document.createElement('div');
           const dimmed = activeCategoryFilter && pin.category !== activeCategoryFilter;
           marker.className = 'pin-marker' + (pin.id === selectedPinId ? ' active' : '') + (dimmed ? ' dimmed' : '');
           marker.style.left = pin.x + '%';
           marker.style.top = pin.y + '%';
-          marker.style.backgroundColor = cat.color;
-          marker.style.color = getContrastTextColor(cat.color);
+          marker.style.backgroundColor = pinBgColor;
+          marker.style.color = getContrastTextColor(pinBgColor);
           marker.innerHTML =
             '<span>' + escapeHtml((pin.name || 'PIN').slice(0, 5)) + '</span>' +
             '<div class="pin-tooltip">' +
@@ -1726,6 +1734,10 @@
           $('pinCategorySelect').value = getCategory(pin.category).id;
           $('pinWireNameInput').value = pin.wireName || '';
           $('pinWireColorInput').value = pin.wireColor || '#eab308';
+          const hasCustom = Boolean(pin.customColor);
+          $('pinUseCustomColorCheckbox').checked = hasCustom;
+          $('pinCustomColorInput').disabled = !hasCustom;
+          $('pinCustomColorInput').value = pin.customColor || getCategory(pin.category).color || '#1e293b';
           $('pinNoteInput').value = pin.note || '';
         } else {
           $('pinFormTitle').textContent = 'Нова точка пайки';
@@ -1735,6 +1747,9 @@
           $('pinCategorySelect').value = state.categories[0].id;
           $('pinWireNameInput').value = 'Жовтий';
           $('pinWireColorInput').value = '#eab308';
+          $('pinUseCustomColorCheckbox').checked = false;
+          $('pinCustomColorInput').disabled = true;
+          $('pinCustomColorInput').value = '#1e293b';
           $('pinNoteInput').value = '';
         }
         $('pinFormModal').classList.remove('hidden');
@@ -2852,9 +2867,13 @@
 
         $('closePinFormBtn').addEventListener('click', closeModals);
         $('cancelPinFormBtn').addEventListener('click', closeModals);
+        $('pinUseCustomColorCheckbox').addEventListener('change', function (e) {
+          $('pinCustomColorInput').disabled = !e.target.checked;
+        });
         $('pinForm').addEventListener('submit', function (e) {
           e.preventDefault();
           const d = getDrone();
+          const customColorVal = $('pinUseCustomColorCheckbox').checked ? $('pinCustomColorInput').value : '';
           if (editingPinId) {
             const pin = d.pins.find(function (p) { return p.id === editingPinId; });
             if (pin) {
@@ -2864,6 +2883,7 @@
               pin.category = $('pinCategorySelect').value;
               pin.wireName = $('pinWireNameInput').value.trim();
               pin.wireColor = $('pinWireColorInput').value;
+              pin.customColor = customColorVal;
               pin.note = $('pinNoteInput').value.trim();
               currentSide = pin.side;
               selectedPinId = pin.id;
@@ -2880,6 +2900,7 @@
               category: $('pinCategorySelect').value,
               wireName: $('pinWireNameInput').value.trim(),
               wireColor: $('pinWireColorInput').value,
+              customColor: customColorVal,
               note: $('pinNoteInput').value.trim()
             };
             d.pins.push(pin);
