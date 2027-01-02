@@ -685,22 +685,54 @@
         </div>
       </div>
 
+      <div>
+        <label for="svgUsbPosSelect" class="block text-xs font-medium text-slate-300 mb-1">Розташування порту USB-C</label>
+        <select id="svgUsbPosSelect" class="w-full px-3 py-2 rounded-xl bg-[#0f172a] border border-[#334155] text-sm text-slate-200 focus:outline-none focus:border-[#ffbb00]">
+          <option value="bottom">Знизу</option>
+          <option value="top">Зверху</option>
+          <option value="left">Зліва</option>
+          <option value="right">Справа</option>
+          <option value="none">Не показувати</option>
+        </select>
+      </div>
+
       <div class="rounded-xl bg-[#0f172a] border border-[#334155] p-3 space-y-3 text-xs">
         <!-- Живлення -->
         <div class="space-y-1.5">
-          <div class="text-slate-300 font-semibold">Живлення</div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-slate-300 font-semibold">Живлення</span>
+            <select id="svgEdgePower" aria-label="Край для Живлення" class="px-2 py-0.5 rounded bg-[#1e293b] border border-[#334155] text-[11px] text-[#38bdf8] focus:outline-none focus:border-[#ffbb00]">
+              <option value="bottom" selected>Низ</option>
+              <option value="top">Верх</option>
+              <option value="left">Ліво</option>
+              <option value="right">Право</option>
+            </select>
+          </div>
           <div class="flex flex-wrap gap-x-3 gap-y-1.5">
-            <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-200"><input type="checkbox" class="svg-pin-power accent-[#ffbb00] rounded" value="BAT" /><span>BAT</span></label>
-            <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-200"><input type="checkbox" class="svg-pin-power accent-[#ffbb00] rounded" value="GND" /><span>GND</span></label>
-            <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-200"><input type="checkbox" class="svg-pin-power accent-[#ffbb00] rounded" value="5V" /><span>5V</span></label>
-            <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-200"><input type="checkbox" class="svg-pin-power accent-[#ffbb00] rounded" value="4V5" /><span>4V5</span></label>
-            <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-200"><input type="checkbox" class="svg-pin-power accent-[#ffbb00] rounded" value="9V" /><span>9V</span></label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-200"><input type="checkbox" class="svg-pin-power accent-[#ffbb00] rounded" value="BAT" data-label="BAT" /><span>BAT</span></label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-200"><input type="checkbox" class="svg-pin-power accent-[#ffbb00] rounded" value="BAT2" data-label="BAT" /><span>BAT</span></label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-200"><input type="checkbox" class="svg-pin-power accent-[#ffbb00] rounded" value="GND" data-label="GND" /><span>GND</span></label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-200"><input type="checkbox" class="svg-pin-power accent-[#ffbb00] rounded" value="GND2" data-label="GND" /><span>GND</span></label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-200"><input type="checkbox" class="svg-pin-power accent-[#ffbb00] rounded" value="GND3" data-label="GND" /><span>GND</span></label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-200"><input type="checkbox" class="svg-pin-power accent-[#ffbb00] rounded" value="5V" data-label="5V" /><span>5V</span></label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-200"><input type="checkbox" class="svg-pin-power accent-[#ffbb00] rounded" value="5V2" data-label="5V" /><span>5V</span></label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-200"><input type="checkbox" class="svg-pin-power accent-[#ffbb00] rounded" value="4V5" data-label="4V5" /><span>4V5</span></label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-200"><input type="checkbox" class="svg-pin-power accent-[#ffbb00] rounded" value="9V" data-label="9V" /><span>9V</span></label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-200"><input type="checkbox" class="svg-pin-power accent-[#ffbb00] rounded" value="9V2" data-label="9V" /><span>9V</span></label>
           </div>
         </div>
 
         <!-- UART-и -->
         <div class="space-y-1.5 pt-2 border-t border-[#334155]/60">
-          <div class="text-slate-300 font-semibold">UART-и <span class="text-slate-500 font-normal">(T/R пари)</span></div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-slate-300 font-semibold">UART-и <span class="text-slate-500 font-normal">(T/R пари)</span></span>
+            <select id="svgEdgeUart" aria-label="Край для UART" class="px-2 py-0.5 rounded bg-[#1e293b] border border-[#334155] text-[11px] text-[#38bdf8] focus:outline-none focus:border-[#ffbb00]">
+              <option value="top" selected>Верх</option>
+              <option value="bottom">Низ</option>
+              <option value="left">Ліво</option>
+              <option value="right">Право</option>
+            </select>
+          </div>
           <div class="flex flex-wrap gap-x-3 gap-y-1.5 font-mono-tech">
             <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-200"><input type="checkbox" class="svg-pin-uart accent-[#ffbb00] rounded" value="1" /><span>T1/R1</span></label>
             <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-200"><input type="checkbox" class="svg-pin-uart accent-[#ffbb00] rounded" value="2" /><span>T2/R2</span></label>
@@ -713,7 +745,15 @@
 
         <!-- Мотори -->
         <div class="space-y-1.5 pt-2 border-t border-[#334155]/60">
-          <div class="text-slate-300 font-semibold">Мотори</div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-slate-300 font-semibold">Мотори</span>
+            <select id="svgEdgeMotor" aria-label="Край для Моторів" class="px-2 py-0.5 rounded bg-[#1e293b] border border-[#334155] text-[11px] text-[#38bdf8] focus:outline-none focus:border-[#ffbb00]">
+              <option value="left" selected>Ліво</option>
+              <option value="right">Право</option>
+              <option value="top">Верх</option>
+              <option value="bottom">Низ</option>
+            </select>
+          </div>
           <div class="flex flex-wrap gap-x-3 gap-y-1.5 font-mono-tech">
             <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-200"><input type="checkbox" class="svg-pin-motor accent-[#ffbb00] rounded" value="M1" /><span>M1</span></label>
             <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-200"><input type="checkbox" class="svg-pin-motor accent-[#ffbb00] rounded" value="M2" /><span>M2</span></label>
@@ -728,7 +768,15 @@
 
         <!-- Відео / Периферія -->
         <div class="space-y-1.5 pt-2 border-t border-[#334155]/60">
-          <div class="text-slate-300 font-semibold">Відео / Периферія</div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-slate-300 font-semibold">Відео / Периферія</span>
+            <select id="svgEdgeVideo" aria-label="Край для Відео та периферії" class="px-2 py-0.5 rounded bg-[#1e293b] border border-[#334155] text-[11px] text-[#38bdf8] focus:outline-none focus:border-[#ffbb00]">
+              <option value="right" selected>Право</option>
+              <option value="left">Ліво</option>
+              <option value="top">Верх</option>
+              <option value="bottom">Низ</option>
+            </select>
+          </div>
           <div class="flex flex-wrap gap-x-3 gap-y-1.5 font-mono-tech">
             <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-200"><input type="checkbox" class="svg-pin-video accent-[#ffbb00] rounded" value="CAM" /><span>CAM</span></label>
             <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-200"><input type="checkbox" class="svg-pin-video accent-[#ffbb00] rounded" value="VTX" /><span>VTX</span></label>
@@ -741,12 +789,28 @@
 
         <!-- Серва -->
         <div class="space-y-1.5 pt-2 border-t border-[#334155]/60">
-          <div class="text-slate-300 font-semibold">Серва</div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-slate-300 font-semibold">Серва</span>
+            <select id="svgEdgeServo" aria-label="Край для Серв" class="px-2 py-0.5 rounded bg-[#1e293b] border border-[#334155] text-[11px] text-[#38bdf8] focus:outline-none focus:border-[#ffbb00]">
+              <option value="right" selected>Право</option>
+              <option value="left">Ліво</option>
+              <option value="top">Верх</option>
+              <option value="bottom">Низ</option>
+            </select>
+          </div>
           <div class="flex flex-wrap gap-x-3 gap-y-1.5 font-mono-tech">
             <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-200"><input type="checkbox" class="svg-pin-servo accent-[#ffbb00] rounded" value="S1" /><span>S1</span></label>
             <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-200"><input type="checkbox" class="svg-pin-servo accent-[#ffbb00] rounded" value="S2" /><span>S2</span></label>
           </div>
         </div>
+      </div>
+
+      <div id="svgSelectedPinsWrap" class="hidden rounded-xl bg-[#0f172a] border border-[#334155] p-3 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-semibold text-white">Обрані піни <span class="text-slate-400 font-normal">(край для кожного окремо)</span></span>
+          <span id="svgSelectedPinsCount" class="text-[11px] font-mono-tech text-[#ffbb00]">0 шт</span>
+        </div>
+        <div id="svgSelectedPinsList" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-48 overflow-y-auto pr-1"></div>
       </div>
 
       <div class="rounded-xl bg-[#0f172a] border border-[#334155] p-3 space-y-2.5">
@@ -1091,6 +1155,7 @@
       let inspectPinId = null;
       let editingPinId = null;
       let draftCoords = null;
+      let pinEdgeOverrides = {};
       let customSvgPinsDraft = [
         { name: 'SERVO_1', target: 'Серва підвісу', category: 'servo', side: 'top', edge: 'right' }
       ];
@@ -1285,23 +1350,42 @@
           for (let i = 0; i < pinCount; i++) {
             const offset = 14 + (i * (chipW - 28)) / (pinCount - 1);
             mcuPinsMarkup +=
-              '<rect x="' + (chipX + offset - 2).toFixed(1) + '" y="' + (chipY - 9) + '" width="4" height="9" rx="1" fill="#94a3b8"/>' +
-              '<rect x="' + (chipX + offset - 2).toFixed(1) + '" y="' + (chipY + chipH) + '" width="4" height="9" rx="1" fill="#94a3b8"/>' +
-              '<rect x="' + (chipX - 9) + '" y="' + (chipY + offset - 2).toFixed(1) + '" width="9" height="4" rx="1" fill="#94a3b8"/>' +
-              '<rect x="' + (chipX + chipW) + '" y="' + (chipY + offset - 2).toFixed(1) + '" width="9" height="4" rx="1" fill="#94a3b8"/>';
+              '<rect x="' + (chipX + offset - 2).toFixed(1) + '" y="' + (chipY - 8) + '" width="4" height="8" rx="1" fill="#94a3b8"/>' +
+              '<rect x="' + (chipX + offset - 2).toFixed(1) + '" y="' + (chipY + chipH) + '" width="4" height="8" rx="1" fill="#94a3b8"/>' +
+              '<rect x="' + (chipX - 8) + '" y="' + (chipY + offset - 2).toFixed(1) + '" width="8" height="4" rx="1" fill="#94a3b8"/>' +
+              '<rect x="' + (chipX + chipW) + '" y="' + (chipY + offset - 2).toFixed(1) + '" width="8" height="4" rx="1" fill="#94a3b8"/>';
           }
           centerMarkup =
             mcuPinsMarkup +
-            '<rect x="' + chipX + '" y="' + chipY + '" width="' + chipW + '" height="' + chipH + '" rx="10" fill="#111827" stroke="#475569" stroke-width="2.5"/>' +
-            '<circle cx="' + (chipX + 14) + '" cy="' + (chipY + 14) + '" r="3.5" fill="#94a3b8"/>' +
-            '<text x="' + (W / 2) + '" y="' + (H / 2 - 12) + '" fill="#ffbb00" font-family="monospace" font-size="15" font-weight="bold" text-anchor="middle">' + escapeHtml(mcuShort.slice(0, 12)) + '</text>' +
-            '<text x="' + (W / 2) + '" y="' + (H / 2 + 8) + '" fill="#cbd5e1" font-family="monospace" font-size="9.5" text-anchor="middle">' + escapeHtml(mcuFull.slice(0, 16)) + '</text>' +
-            '<text x="' + (W / 2) + '" y="' + (H / 2 + 28) + '" fill="#64748b" font-family="monospace" font-size="9" text-anchor="middle">MCU · ' + pins.length + ' PADS</text>';
+            '<rect x="' + chipX + '" y="' + chipY + '" width="' + chipW + '" height="' + chipH + '" rx="12" fill="#18202c" stroke="#334155" stroke-width="3"/>' +
+            '<circle cx="' + (chipX + 16) + '" cy="' + (chipY + 16) + '" r="4" fill="#64748b"/>' +
+            '<text x="' + (W / 2) + '" y="' + (H / 2 - 2) + '" fill="#e2e8f0" font-family="monospace" font-size="18" font-weight="bold" text-anchor="middle">' + escapeHtml(mcuShort) + '</text>' +
+            '<text x="' + (W / 2) + '" y="' + (H / 2 + 18) + '" fill="#64748b" font-family="monospace" font-size="10.5" text-anchor="middle">' + escapeHtml(mcuFull) + '</text>';
         } else {
           centerMarkup =
-            '<rect x="' + (chipX - 10) + '" y="' + (chipY + 18) + '" width="' + (chipW + 20) + '" height="' + (chipH - 36) + '" rx="12" fill="none" stroke="#1e5c47" stroke-width="2" stroke-dasharray="6 5"/>' +
-            '<text x="' + (W / 2) + '" y="' + (H / 2 - 6) + '" fill="#94a3b8" font-family="monospace" font-size="13" font-weight="bold" text-anchor="middle">BACKSIDE</text>' +
-            '<text x="' + (W / 2) + '" y="' + (H / 2 + 16) + '" fill="#64748b" font-family="monospace" font-size="9.5" text-anchor="middle">' + pins.length + ' PADS · NO MCU</text>';
+            '<rect x="' + chipX + '" y="' + chipY + '" width="' + chipW + '" height="' + chipH + '" rx="14" fill="#0d251d" stroke="#1e5c47" stroke-width="2" stroke-dasharray="6 4"/>' +
+            '<text x="' + (W / 2) + '" y="' + (H / 2 - 2) + '" fill="#94a3b8" font-family="monospace" font-size="15" font-weight="bold" text-anchor="middle">BOTTOM SIDE</text>' +
+            '<text x="' + (W / 2) + '" y="' + (H / 2 + 18) + '" fill="#64748b" font-family="monospace" font-size="10.5" text-anchor="middle">' + escapeHtml(mcuFull) + '</text>';
+        }
+
+        const usbPos = options.usbPos || 'bottom';
+        let usbMarkup = '';
+        if (usbPos === 'bottom') {
+          usbMarkup =
+            '<rect x="' + (W / 2 - 44) + '" y="' + (boardY + boardH - 22) + '" width="88" height="32" rx="8" fill="#94a3b8" stroke="#cbd5e1" stroke-width="2"/>' +
+            '<text x="' + (W / 2) + '" y="' + (boardY + boardH - 2) + '" fill="#0f172a" font-family="monospace" font-size="10" font-weight="bold" text-anchor="middle">USB-C</text>';
+        } else if (usbPos === 'top') {
+          usbMarkup =
+            '<rect x="' + (W / 2 - 44) + '" y="' + (boardY - 10) + '" width="88" height="32" rx="8" fill="#94a3b8" stroke="#cbd5e1" stroke-width="2"/>' +
+            '<text x="' + (W / 2) + '" y="' + (boardY + 10) + '" fill="#0f172a" font-family="monospace" font-size="10" font-weight="bold" text-anchor="middle">USB-C</text>';
+        } else if (usbPos === 'left') {
+          usbMarkup =
+            '<rect x="' + (boardX - 10) + '" y="' + (H / 2 - 44) + '" width="32" height="88" rx="8" fill="#94a3b8" stroke="#cbd5e1" stroke-width="2"/>' +
+            '<text x="' + (boardX + 6) + '" y="' + (H / 2 + 4) + '" fill="#0f172a" font-family="monospace" font-size="10" font-weight="bold" text-anchor="middle" transform="rotate(-90 ' + (boardX + 6) + ' ' + (H / 2) + ')">USB-C</text>';
+        } else if (usbPos === 'right') {
+          usbMarkup =
+            '<rect x="' + (boardX + boardW - 22) + '" y="' + (H / 2 - 44) + '" width="32" height="88" rx="8" fill="#94a3b8" stroke="#cbd5e1" stroke-width="2"/>' +
+            '<text x="' + (boardX + boardW - 6) + '" y="' + (H / 2 + 4) + '" fill="#0f172a" font-family="monospace" font-size="10" font-weight="bold" text-anchor="middle" transform="rotate(90 ' + (boardX + boardW - 6) + ' ' + (H / 2) + ')">USB-C</text>';
         }
 
         const svg =
@@ -1322,8 +1406,7 @@
           '<circle cx="' + (boardX + holeOffset) + '" cy="' + (boardY + boardH - holeOffset) + '" r="' + holeR + '"/>' +
           '<circle cx="' + (boardX + boardW - holeOffset) + '" cy="' + (boardY + boardH - holeOffset) + '" r="' + holeR + '"/>' +
           '</g>' +
-          '<rect x="' + (W / 2 - 44) + '" y="' + (boardY + boardH - 22) + '" width="88" height="32" rx="8" fill="#94a3b8" stroke="#cbd5e1" stroke-width="2"/>' +
-          '<text x="' + (W / 2) + '" y="' + (boardY + boardH - 2) + '" fill="#0f172a" font-family="monospace" font-size="10" font-weight="bold" text-anchor="middle">USB-C</text>' +
+          usbMarkup +
           centerMarkup +
           '<text x="' + (W / 2) + '" y="' + (chipY - 22) + '" fill="#e2e8f0" font-family="monospace" font-size="13" font-weight="bold" text-anchor="middle">' + escapeHtml(title.slice(0, 24)) + '</text>' +
           '<text x="' + (W / 2) + '" y="' + (chipY + chipH + 26) + '" fill="#38bdf8" font-family="monospace" font-size="10.5" text-anchor="middle">' + sideText + ' · ' + mountText + '</text>' +
@@ -2622,40 +2705,128 @@
           $('svgCustomMcuInput').value = currentMcu;
           $('svgGenSideLabel').textContent = currentSide === 'bottom' ? 'Знизу' : 'Зверху';
           renderCustomSvgPinsList();
+          renderSvgSelectedPinsList();
           $('svgGenModal').classList.remove('hidden');
         });
         $('closeSvgGenBtn').addEventListener('click', closeModals);
         $('cancelSvgGenBtn').addEventListener('click', closeModals);
 
+        function getCheckedPresetPins() {
+          const list = [];
+          const edgePower = $('svgEdgePower').value || 'bottom';
+          const edgeUart = $('svgEdgeUart').value || 'top';
+          const edgeMotor = $('svgEdgeMotor').value || 'left';
+          const edgeVideo = $('svgEdgeVideo').value || 'right';
+          const edgeServo = $('svgEdgeServo').value || 'right';
+
+          document.querySelectorAll('.svg-pin-power:checked').forEach(function (cb) {
+            list.push({
+              id: cb.value,
+              name: cb.getAttribute('data-label') || cb.value,
+              group: 'power',
+              category: 'power',
+              defaultEdge: edgePower
+            });
+          });
+          document.querySelectorAll('.svg-pin-uart:checked').forEach(function (cb) {
+            const num = cb.value;
+            list.push({ id: 'T' + num, name: 'T' + num, group: 'uart', category: 'uart', defaultEdge: edgeUart });
+            list.push({ id: 'R' + num, name: 'R' + num, group: 'uart', category: 'uart', defaultEdge: edgeUart });
+          });
+          document.querySelectorAll('.svg-pin-motor:checked').forEach(function (cb) {
+            list.push({ id: cb.value, name: cb.value, group: 'motor', category: 'other', defaultEdge: edgeMotor });
+          });
+          document.querySelectorAll('.svg-pin-video:checked').forEach(function (cb) {
+            list.push({ id: cb.value, name: cb.value, group: 'video', category: 'video', defaultEdge: edgeVideo });
+          });
+          document.querySelectorAll('.svg-pin-servo:checked').forEach(function (cb) {
+            list.push({ id: cb.value, name: cb.value, group: 'servo', category: 'servo', defaultEdge: edgeServo });
+          });
+          return list;
+        }
+
+        function renderSvgSelectedPinsList() {
+          const wrap = $('svgSelectedPinsWrap');
+          const container = $('svgSelectedPinsList');
+          const countEl = $('svgSelectedPinsCount');
+          const list = getCheckedPresetPins();
+
+          countEl.textContent = list.length + ' шт';
+          wrap.classList.toggle('hidden', list.length === 0);
+          container.innerHTML = '';
+
+          list.forEach(function (item) {
+            const key = item.id || item.name;
+            if (!pinEdgeOverrides[key]) {
+              pinEdgeOverrides[key] = item.defaultEdge;
+            }
+            const row = document.createElement('div');
+            row.className = 'flex items-center justify-between gap-2 rounded-lg bg-[#1e293b] border border-[#334155] px-2.5 py-1.5';
+
+            const label = document.createElement('span');
+            label.className = 'font-mono-tech text-xs font-semibold text-[#ffbb00]';
+            label.textContent = item.name;
+
+            const sel = document.createElement('select');
+            sel.className = 'px-2 py-0.5 rounded bg-[#0f172a] border border-[#334155] text-[11px] text-[#38bdf8] focus:outline-none focus:border-[#ffbb00]';
+            [
+              { v: 'top', l: 'Верх' },
+              { v: 'bottom', l: 'Низ' },
+              { v: 'left', l: 'Ліво' },
+              { v: 'right', l: 'Право' }
+            ].forEach(function (ed) {
+              const opt = document.createElement('option');
+              opt.value = ed.v;
+              opt.textContent = ed.l;
+              if (ed.v === pinEdgeOverrides[key]) opt.selected = true;
+              sel.appendChild(opt);
+            });
+            sel.addEventListener('change', function (e) {
+              pinEdgeOverrides[key] = e.target.value;
+            });
+
+            row.appendChild(label);
+            row.appendChild(sel);
+            container.appendChild(row);
+          });
+        }
+
+        document.querySelectorAll('.svg-pin-power, .svg-pin-uart, .svg-pin-motor, .svg-pin-video, .svg-pin-servo').forEach(function (cb) {
+          cb.addEventListener('change', renderSvgSelectedPinsList);
+        });
+
+        [
+          { id: 'svgEdgePower', group: 'power' },
+          { id: 'svgEdgeUart', group: 'uart' },
+          { id: 'svgEdgeMotor', group: 'motor' },
+          { id: 'svgEdgeVideo', group: 'video' },
+          { id: 'svgEdgeServo', group: 'servo' }
+        ].forEach(function (g) {
+          $(g.id).addEventListener('change', function (e) {
+            const newEdge = e.target.value;
+            getCheckedPresetPins().forEach(function (item) {
+              if (item.group === g.group) pinEdgeOverrides[item.id || item.name] = newEdge;
+            });
+            renderSvgSelectedPinsList();
+          });
+        });
+
         $('svgGenForm').addEventListener('submit', function (e) {
           e.preventDefault();
           const selectedPins = [];
+          const usbPos = $('svgUsbPosSelect').value || 'bottom';
 
-          // Живлення — кожен пін окремо
-          document.querySelectorAll('.svg-pin-power:checked').forEach(function (cb) {
-            selectedPins.push({ name: cb.value, target: '', category: 'power', side: currentSide, edge: 'bottom', isCustom: false });
-          });
-
-          // UART-и — кожна пара T/R окремо
-          document.querySelectorAll('.svg-pin-uart:checked').forEach(function (cb) {
-            const num = cb.value;
-            selectedPins.push({ name: 'T' + num, target: '', category: 'uart', side: currentSide, edge: 'top', isCustom: false });
-            selectedPins.push({ name: 'R' + num, target: '', category: 'uart', side: currentSide, edge: 'top', isCustom: false });
-          });
-
-          // Мотори — кожен окремо
-          document.querySelectorAll('.svg-pin-motor:checked').forEach(function (cb) {
-            selectedPins.push({ name: cb.value, target: '', category: 'other', side: currentSide, edge: 'left', isCustom: false });
-          });
-
-          // Відео / Периферія — кожен пін окремо
-          document.querySelectorAll('.svg-pin-video:checked').forEach(function (cb) {
-            selectedPins.push({ name: cb.value, target: '', category: 'video', side: currentSide, edge: 'right', isCustom: false });
-          });
-
-          // Серва — кожна окремо
-          document.querySelectorAll('.svg-pin-servo:checked').forEach(function (cb) {
-            selectedPins.push({ name: cb.value, target: '', category: 'servo', side: currentSide, edge: 'right', isCustom: false });
+          // Усі обрані стандартні піни з індивідуальним краєм для кожного
+          getCheckedPresetPins().forEach(function (item) {
+            const key = item.id || item.name;
+            selectedPins.push({
+              name: item.name,
+              target: '',
+              category: item.category,
+              side: currentSide,
+              edge: pinEdgeOverrides[key] || item.defaultEdge,
+              isCustom: false
+            });
           });
 
           customSvgPinsDraft.forEach(function (item) {
@@ -2701,6 +2872,7 @@
             mcu: mcuChoice,
             mountSize: $('svgMountSizeSelect').value,
             side: currentSide,
+            usbPos: usbPos,
             pins: selectedPins
           });
 
